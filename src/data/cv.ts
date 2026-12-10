@@ -332,35 +332,39 @@ export const cv: Record<Lang, CvContent> = {
           "Passer de la technique à la gouvernance m'a appris à justifier chaque mesure par un risque : c'est ce qui rend une recommandation recevable par une direction.",
       },
       {
+        // Source : Drive RT, doc "SAE501" (compte rendu SAE 501/2, 2026-2027,
+        // PAYET Mathis & ZAMIDIO Matthias) : cahier des charges "Medialys",
+        // specifications, securite, contraintes legales, mesure S/PDIF.
+        // Ce n'est PAS un projet personnel (l'ancienne carte le disait a tort).
         id: 'hifiberry',
         index: '08',
         status: 'ongoing',
         period: '2026 – en cours',
-        title: 'Streamer audio Hi-Fi sur Raspberry Pi (HiFiBerry)',
+        title: 'SAÉ 5.01 — Lecteur musical hi-fi en réseau « Medialys »',
         context:
-          "Projet personnel : transformer un Raspberry Pi en lecteur audio réseau de qualité audiophile à l'aide d'une carte DAC HiFiBerry.",
-        desc: "Montage matériel et configuration logicielle d'un streamer haute-fidélité : carte DAC I²S HiFiBerry, OS dédié et diffusion audio en réseau.",
-        tags: ['Raspberry Pi', 'Audio', 'Linux', 'DIY'],
+          "Projet de BUT3 en binôme, avec Matthias Zamidio. L'IUT possède une médiathèque sans perte sur un NAS et une chaîne hi-fi dans sa salle d'écoute, mais rien pour les relier : la musique reste stockée et la chaîne reste muette.",
+        desc: "Concevoir et piloter un lecteur réseau à moins de 200 € qui lit la médiathèque du NAS en qualité hi-fi et se pilote à la télécommande du téléviseur, sans l'aide d'un informaticien.",
+        tags: ['Gestion de projet', 'Raspberry Pi', 'Sécurité', 'Audio hi-fi'],
         skills: [
-          'Raspberry Pi',
-          'Linux (HiFiBerryOS / Volumio)',
-          'Carte DAC I²S',
-          'Diffusion réseau (AirPlay / Spotify Connect / DLNA)',
-          'Configuration système',
-          'Montage matériel',
+          "Cahier des charges : scénarios d'usage, rôles et droits",
+          'Chaîne sans perte : NAS (SMB) → Raspberry Pi 4 → S/PDIF → DAC',
+          'Sécurité : SSH par clé, SMBv1 désactivé, VLAN dédié, NAS en lecture seule',
+          'Cadre légal : RGPD, droits de diffusion, licences logicielles',
+          "Mesure du signal S/PDIF à l'oscilloscope",
+          'Budget et choix du matériel',
         ],
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // A VALIDER par Mathis : etat d'avancement exact du lecteur.
         outcome:
-          "Prototype fonctionnel qui lit en continu depuis le réseau ; travail en cours sur la qualité de restitution et l'intégration dans un système multi-pièces.",
+          "Un cahier des charges complet : six scénarios d'usage, des exigences de sécurité et de résilience, 21 exigences légales et un budget estimé à 150 €. Sur le premier montage, la sortie S/PDIF mesurée à l'oscilloscope (0,6 V crête à crête) est conforme à la norme.",
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
-          "Un projet qui relie mes deux terrains favoris, le réseau et le bricolage matériel : voir un petit Raspberry Pi devenir une vraie source audio est très gratifiant.",
+          "Un petit lecteur audio m'a obligé à penser à tout ce qui l'entoure : l'utilisateur qui n'est pas informaticien, la sécurité du réseau de l'IUT, et même le droit de diffuser de la musique dans une salle.",
       },
       {
-        // Source : RT1/sae_203 (presentation de l'equipe, depots front et back,
-        // script de notification). Mathis y etait CHEF DE PROJET ; les depots
-        // "essai" de son dossier contiennent le front React/TS et l'API.
-        // A VALIDER par Mathis : sa part exacte dans le code (front, API, script).
+        // Source : RT1/sae_203 (presentation de l'equipe : roles et planning).
+        // Mathis y etait UNIQUEMENT chef de projet (confirme par lui) : le code
+        // (interface, API, base, e-mails) est celui de ses coequipiers. Rien ici
+        // ne doit lui attribuer une part de developpement.
         id: 'sae203-commandes',
         index: '09',
         status: 'completed',
@@ -368,21 +372,20 @@ export const cv: Record<Lang, CvContent> = {
         title: 'SAÉ 2.03 — Application web de suivi des commandes et du SAV',
         context:
           "Projet de BUT1 en équipe de quatre, dont j'étais chef de projet : remplacer le fichier Excel avec lequel un service informatique suivait ses commandes et son SAV.",
-        desc: "Une application web qui centralise les commandes, les fournisseurs et le SAV, et prévient automatiquement le demandeur par e-mail quand le statut de sa commande change.",
-        tags: ['Développement web', 'React', 'Python', 'MySQL', 'Gestion de projet'],
+        desc: "Conduite du projet d'une application web qui centralise les commandes, les fournisseurs et le SAV, et prévient le demandeur par e-mail quand le statut de sa commande change.",
+        tags: ['Gestion de projet', 'Coordination', "Travail d'équipe", 'Application web'],
         skills: [
-          'Gestion de projet : besoin client, planning, jalons',
-          'Interface React + TypeScript (Vite, Tailwind)',
-          'API REST FastAPI & SQLAlchemy',
-          'Base de données MySQL',
-          'Notifications e-mail en Python (SMTP)',
-          "Coordination d'une équipe de quatre",
+          'Recueil du besoin client & cahier des charges',
+          'Planning et jalons, de la réunion client à la livraison',
+          "Coordination d'une équipe de quatre (interface, API, base de données, e-mails)",
+          "Points d'étape avec le client (bilan de mi-projet)",
+          "Présentation du projet et de l'équipe",
         ],
         outcome:
-          "Une interface web de suivi, une API REST pour les commandes et les fournisseurs, une base MySQL, et un script qui envoie un e-mail à chaque changement de statut d'une commande.",
+          "Sous ma coordination, l'équipe a produit une interface web de suivi, une API pour les commandes et les fournisseurs, une base de données et des notifications par e-mail à chaque changement de statut d'une commande.",
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
-          "Mon premier rôle de chef de projet : découper le besoin du client en tâches et faire avancer quatre personnes au même rythme m'a appris autant que le code.",
+          "Mon premier rôle de chef de projet : découper le besoin du client en tâches et faire avancer quatre personnes au même rythme, sans écrire le code moi-même, m'a appris à organiser et à suivre le travail d'une équipe.",
       },
       {
         // Carte COMPACTE, volontairement : cv.ts ne contient rien de plus sur ce
@@ -656,25 +659,25 @@ export const cv: Record<Lang, CvContent> = {
         index: '08',
         status: 'ongoing',
         period: '2026 – ongoing',
-        title: 'Hi-Fi audio streamer on Raspberry Pi (HiFiBerry)',
+        title: 'SAÉ 5.01 — “Medialys” networked hi-fi music player',
         context:
-          'Personal project: turning a Raspberry Pi into an audiophile-grade network audio player using a HiFiBerry DAC board.',
-        desc: 'Hardware assembly and software configuration of a hi-fi streamer: HiFiBerry I²S DAC board, dedicated OS and network audio streaming.',
-        tags: ['Raspberry Pi', 'Audio', 'Linux', 'DIY'],
+          "Final-year project in a pair, with Matthias Zamidio. The IUT has a lossless music library on a NAS and a hi-fi system in its listening room, but nothing to connect them: the music stays stored and the system stays silent.",
+        desc: "Designing and managing a network player under €200 that plays the NAS library in hi-fi quality and is controlled with the TV remote, with no IT help needed.",
+        tags: ['Project Management', 'Raspberry Pi', 'Security', 'Hi-fi Audio'],
         skills: [
-          'Raspberry Pi',
-          'Linux (HiFiBerryOS / Volumio)',
-          'I²S DAC board',
-          'Network streaming (AirPlay / Spotify Connect / DLNA)',
-          'System configuration',
-          'Hardware assembly',
+          'Specifications: use cases, roles and permissions',
+          'Lossless chain: NAS (SMB) → Raspberry Pi 4 → S/PDIF → DAC',
+          'Security: key-based SSH, SMBv1 disabled, dedicated VLAN, read-only NAS',
+          'Legal framework: GDPR, performance rights, software licences',
+          'Measuring the S/PDIF signal with an oscilloscope',
+          'Budget and hardware choices',
         ],
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // A VALIDER par Mathis : etat d'avancement exact du lecteur.
         outcome:
-          'Working prototype that streams continuously over the network; still refining audio quality and integration into a multi-room setup.',
+          'Complete specifications: six use cases, security and resilience requirements, 21 legal requirements and a budget estimated at €150. On the first build, the S/PDIF output measured with an oscilloscope (0.6 V peak to peak) meets the standard.',
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
-          'A project that ties together my two favourite playgrounds, networking and hands-on hardware: watching a tiny Raspberry Pi turn into a real audio source is very rewarding.',
+          "A small audio player made me think about everything around it: a user who is not technical, the security of the IUT network, and even the right to play music in a room.",
       },
       {
         id: 'sae203-commandes',
@@ -684,21 +687,20 @@ export const cv: Record<Lang, CvContent> = {
         title: 'SAÉ 2.03 — Order & After-sales Tracking Web App',
         context:
           'First-year project in a team of four, which I led as project manager: replacing the Excel file an IT department used to track its orders and after-sales requests.',
-        desc: 'A web application that centralises orders, suppliers and after-sales requests, and automatically emails the requester whenever the status of their order changes.',
-        tags: ['Web Development', 'React', 'Python', 'MySQL', 'Project Management'],
+        desc: 'Managed the project for a web application that centralises orders, suppliers and after-sales requests, and emails the requester whenever the status of their order changes.',
+        tags: ['Project Management', 'Coordination', 'Teamwork', 'Web Application'],
         skills: [
-          'Project management: client needs, schedule, milestones',
-          'React + TypeScript front end (Vite, Tailwind)',
-          'FastAPI & SQLAlchemy REST API',
-          'MySQL database',
-          'Python email notifications (SMTP)',
-          'Coordinating a team of four',
+          'Gathering client needs & writing the specifications',
+          'Schedule and milestones, from the client meeting to delivery',
+          'Coordinating a team of four (front end, API, database, emails)',
+          'Progress reviews with the client (mid-project review)',
+          'Presenting the project and the team',
         ],
         outcome:
-          'A web tracking interface, a REST API for orders and suppliers, a MySQL database, and a script that sends an email whenever an order changes status.',
+          'Under my coordination, the team produced a web tracking interface, an API for orders and suppliers, a database and email notifications whenever an order changes status.',
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
-          'My first role as project manager: breaking the client\'s needs down into tasks and keeping four people moving at the same pace taught me as much as the code did.',
+          "My first role as project manager: breaking the client's needs down into tasks and keeping four people moving at the same pace, without writing the code myself, taught me how to organise and follow a team's work.",
       },
       {
         // Carte compacte : voir le commentaire de la version FR.

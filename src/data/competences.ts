@@ -78,9 +78,6 @@ export const SKILLS = {
   // 碼 Developpement & automatisation
   python: { cat: 'dev', label: { fr: 'Python', en: 'Python' } },
   scripting: { cat: 'dev', label: { fr: 'Scripts Bash & PowerShell', en: 'Bash & PowerShell scripting' } },
-  webdev: { cat: 'dev', label: { fr: 'React & TypeScript', en: 'React & TypeScript' } },
-  api: { cat: 'dev', label: { fr: 'API REST', en: 'REST APIs' } },
-  sql: { cat: 'dev', label: { fr: 'SQL (MySQL)', en: 'SQL (MySQL)' } },
   git: { cat: 'dev', label: { fr: 'Git', en: 'Git' } },
 
   // 心 Savoir-etre
@@ -545,34 +542,58 @@ export const TASKS: readonly Task[] = [
     },
   },
 
-  // --- HiFiBerry (projet personnel)
+  // --- SAE 5.01, lecteur hi-fi Medialys (doc "SAE501" du Drive RT), en binome
   {
     source: 'hifiberry',
-    skills: ['raspberry'],
+    skills: ['gestionprojet', 'equipe', 'communication'],
     text: {
-      fr: 'Monter une carte DAC I²S HiFiBerry sur un Raspberry Pi',
-      en: 'Fitted a HiFiBerry I²S DAC board to a Raspberry Pi',
+      fr: "Rédiger en binôme le cahier des charges « Medialys » : scénarios d'usage, rôles, droits et contraintes",
+      en: 'Wrote the “Medialys” specifications as a pair: use cases, roles, permissions and constraints',
     },
   },
   {
     source: 'hifiberry',
-    skills: ['linux', 'raspberry'],
+    skills: ['raspberry', 'linux'],
     text: {
-      fr: 'Installer et configurer un système audio sous Linux (HiFiBerryOS, Volumio)',
-      en: 'Installed and configured a Linux audio system (HiFiBerryOS, Volumio)',
+      fr: 'Concevoir la chaîne de lecture sans perte : NAS en SMB, Raspberry Pi 4 et carte S/PDIF reliée au DAC',
+      en: 'Designed the lossless playback chain: NAS over SMB, Raspberry Pi 4 and an S/PDIF board feeding the DAC',
     },
   },
   {
     source: 'hifiberry',
-    skills: ['autonomie'],
+    skills: ['durcissement', 'iam', 'segmentation'],
     text: {
-      fr: "Mener seul ce projet personnel, du montage jusqu'à la diffusion en réseau (AirPlay, Spotify Connect, DLNA)",
-      en: 'Ran this personal project on my own, from assembly to network streaming (AirPlay, Spotify Connect, DLNA)',
+      fr: 'Définir la sécurité du lecteur : SSH par clé, SMBv1 désactivé, compte NAS en lecture seule, VLAN dédié aux objets connectés',
+      en: "Defined the player's security: key-based SSH, SMBv1 disabled, read-only NAS account, dedicated IoT VLAN",
+    },
+  },
+  {
+    source: 'hifiberry',
+    skills: ['gouvernance'],
+    text: {
+      fr: 'Prévoir la résilience : redémarrage seul après une coupure, réinstallation en moins de deux heures depuis une image',
+      en: 'Planned for resilience: automatic restart after a power cut, reinstall in under two hours from an image',
+    },
+  },
+  {
+    source: 'hifiberry',
+    skills: ['rigueur'],
+    text: {
+      fr: 'Traduire le cadre légal (RGPD, droits de diffusion, licences) en 21 exigences vérifiables',
+      en: 'Turned the legal framework (GDPR, performance rights, licences) into 21 verifiable requirements',
+    },
+  },
+  {
+    source: 'hifiberry',
+    skills: ['diagnostic'],
+    text: {
+      fr: "Mesurer la sortie S/PDIF à l'oscilloscope et vérifier sa conformité à la norme",
+      en: 'Measured the S/PDIF output with an oscilloscope and checked it against the standard',
     },
   },
 
-  // --- SAE 2.03, application de suivi des commandes (presentation, depots)
-  // A VALIDER par Mathis : sa part exacte dans le code (voir cv.ts).
+  // --- SAE 2.03, application de suivi des commandes (presentation de l'equipe).
+  // Mathis y etait UNIQUEMENT chef de projet : aucune tache de code.
   {
     source: 'sae203-commandes',
     skills: ['gestionprojet', 'communication'],
@@ -591,26 +612,10 @@ export const TASKS: readonly Task[] = [
   },
   {
     source: 'sae203-commandes',
-    skills: ['webdev'],
+    skills: ['gestionprojet', 'communication'],
     text: {
-      fr: "Développer l'interface web en React et TypeScript (Vite, Tailwind)",
-      en: 'Built the web interface in React and TypeScript (Vite, Tailwind)',
-    },
-  },
-  {
-    source: 'sae203-commandes',
-    skills: ['api', 'python', 'sql'],
-    text: {
-      fr: 'Développer une API REST FastAPI pour les commandes et les fournisseurs, sur une base MySQL',
-      en: 'Built a FastAPI REST API for orders and suppliers, on a MySQL database',
-    },
-  },
-  {
-    source: 'sae203-commandes',
-    skills: ['python', 'sql'],
-    text: {
-      fr: 'Écrire le script Python qui prévient le demandeur par e-mail quand le statut de sa commande change',
-      en: 'Wrote the Python script that emails the requester whenever the status of their order changes',
+      fr: "Animer les points d'étape avec le client, du bilan de mi-projet à la livraison",
+      en: 'Ran the progress reviews with the client, from the mid-project review to delivery',
     },
   },
 
@@ -707,7 +712,7 @@ export const NEEDS = [
   {
     id: 'dev',
     label: { fr: 'Développer et automatiser', en: 'Build and automate' },
-    skills: ['python', 'scripting', 'webdev', 'api', 'git'],
+    skills: ['python', 'scripting', 'git'],
   },
   {
     id: 'humain',
