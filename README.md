@@ -269,8 +269,8 @@ Site statique : `npm run build` produit `dist/`, déployable en l'état.
 **Vercel / Netlify** — build command `npm run build`, output directory `dist`.
 Aucune variable d'environnement, aucune fonction serverless.
 
-Après déploiement, remplacer l'URL `https://mathis-payet.vercel.app/` par le
-domaine réel dans :
+Le site est en ligne sur `https://mathis-payet-portfolio.vercel.app/`. Si le
+domaine change, mettre à jour l'URL dans :
 
 - `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`
   et le bloc JSON-LD ;
@@ -278,6 +278,9 @@ domaine réel dans :
 
 Les URL absolues sont obligatoires pour `og:image` : les réseaux sociaux ne
 résolvent pas les chemins relatifs.
+
+Le QR code du CV (`public/cv/CV_Mathis_Payet.pdf`) pointe aussi vers cette
+adresse : à régénérer en cas de changement de domaine.
 
 ---
 
