@@ -181,10 +181,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           "Six zones en service derrière les deux pare-feu, administration limitée à la zone utilisateurs, serveurs web Apache en HTTP et HTTPS derrière un répartiteur HAProxy qui alterne bien entre les deux serveurs. Tunnel VPN IPsec monté avec une autre équipe et validé par les journaux ; configurations sauvegardées à chaque séance.",
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
-        // Tiree d'un incident reel du journal (etape 1).
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Chaque panne m'a appris quelque chose : déplacer un simple câble d'un port à l'autre a déclenché l'anti-usurpation d'adresse du Stormshield. Tout consigner dans un journal m'a permis de diagnostiquer vite et de reprendre d'une séance à l'autre.",
+          "Ce projet m'a fait comprendre à quel point il est difficile de déployer une architecture sécurisée complète en peu de temps, tout en évitant au maximum les pannes.",
       },
       {
         // Source : README, etat d'avancement et comptes rendus TP1-TP3
@@ -210,7 +209,7 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Quatre sources remontées de bout en bout. Un décodeur Suricata et cinq règles de détection, chacune validée par un test positif et un test négatif ; le réglage par sévérité ramène les alertes IDS critiques de 53 à 7 sur une journée. Six alertes réelles traitées en tickets GLPI, dont deux faux positifs identifiés, avec des réglages proposés pour les éviter.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti propose, valide tel quel par Mathis (2026-12-10).
         reflection:
           "Traiter de vraies alertes m'a appris qu'un SOC ne se juge pas au nombre d'alertes : reconnaître un faux positif et réduire le bruit compte autant que détecter.",
       },
@@ -241,7 +240,7 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           "Réseau multisite opérationnel, sites reliés par VPN, protégé par pare-feu et ACL puis éprouvé par des tests d'intrusion. Domaine avec postes Windows 10 intégrés, cinq services métier cloisonnés par unités d'organisation, et un second contrôleur de domaine. Sous Linux : contrôleur Samba 4, authentification Kerberos et NTLMv2 vérifiée.",
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti propose, valide tel quel par Mathis (2026-12-10).
         reflection:
           "Monter le même annuaire sous Windows puis sous Linux m'a montré ce qu'il y a derrière les assistants de l'Active Directory : du DNS, du Kerberos et du LDAP.",
       },
@@ -271,9 +270,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           "Compromission de trois machines cibles (un serveur Linux, des postes Windows 7 et 10) jusqu'à l'obtention de privilèges administrateur, mettant en évidence une chaîne de vulnérabilités critiques : services obsolètes, mauvaises configurations et secrets exposés. Rédaction de recommandations de remédiation : désactivation des protocoles obsolètes, application des correctifs, durcissement des configurations et surveillance des journaux.",
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Adopter le point de vue de l'attaquant a changé ma façon de voir la défense : comprendre par quoi une infrastructure cède m'a donné envie d'aller vers le durcissement et la sécurisation des réseaux plutôt que l'offensif pur.",
+          "En me mettant à la place de l'attaquant, j'ai vu la défense autrement. Comprendre comment une infrastructure finit par céder m'a donné envie de me tourner vers le durcissement et la sécurisation des réseaux, plus que vers l'offensif.",
       },
       {
         // Source : README et journaux des actes 2 et 3 (RT3/R510 CYBER).
@@ -300,9 +299,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           "Serveur Linux durci : indice Lynis de 60 à 82, conformité CIS niveau 1 de 66 % à 82,4 %, sans aucune régression. Annuaire audité puis corrigé : risque lié aux comptes à privilèges ramené de 50 à 10 (PingCastle). Détections versionnées sous Git, avec la règle Sigma comme source unique des alertes. Rapport d'audit consolidé qui compare mon analyse manuelle à celle d'un modèle d'IA local.",
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Mesurer avant et après chaque modification a changé ma façon de durcir un système : un score qui monte sans régression vaut mieux qu'une liste de réglages appliqués à l'aveugle.",
+          "J'ai pris l'habitude de mesurer avant et après chaque changement. Voir le score monter sans rien casser me rassure bien plus qu'une liste de réglages appliqués sans vérifier.",
       },
       {
         // Source : PSSI AeroFret et classeur EBIOS RM (RT3/SAE5.CYBER03).
@@ -327,38 +326,37 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           "Cinq risques prioritaires traités : rançongiciel par hameçonnage, intrusion par un service exposé, prise de contrôle de l'AD, exfiltration de données et fraude au virement. Les mesures proposées ramènent le risque moyen de 8,8 à 3,7 sur 16, sans risque critique résiduel, avec une feuille de route sur douze mois.",
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Passer de la technique à la gouvernance m'a appris à justifier chaque mesure par un risque : c'est ce qui rend une recommandation recevable par une direction.",
+          "En passant de la technique à la gouvernance, j'ai appris à relier chaque mesure à un risque précis. C'est ce qui permet à une direction de comprendre une recommandation et de l'accepter.",
       },
       {
-        // Source : Drive RT, doc "SAE501" (compte rendu SAE 501/2, 2026-2027,
-        // PAYET Mathis & ZAMIDIO Matthias) : cahier des charges "Medialys",
-        // specifications, securite, contraintes legales, mesure S/PDIF.
-        // Ce n'est PAS un projet personnel (l'ancienne carte le disait a tort).
+        // Source : recapitulatif Medialys fourni par Mathis (etat au 2026-12-10)
+        // et doc "SAE501" du Drive RT. Ne presenter comme realise que ce qui l'est :
+        // nommage automatique = concu ; NAS, tests utilisateurs, recette = prevus.
+        // Pas d'IP, de nom d'hote ni de titre d'oeuvre ; pas de marque comme logo.
         id: 'hifiberry',
         index: '08',
         status: 'ongoing',
-        period: '2026 – en cours',
-        title: 'SAÉ 5.01 — Lecteur musical hi-fi en réseau « Medialys »',
+        period: 'Oct. 2026 – janv. 2027',
+        title: 'SAÉ 5.01 & 5.02 — Lecteur multimédia hi-fi en réseau « Medialys »',
         context:
-          "Projet de BUT3 en binôme, avec Matthias Zamidio. L'IUT possède une médiathèque sans perte sur un NAS et une chaîne hi-fi dans sa salle d'écoute, mais rien pour les relier : la musique reste stockée et la chaîne reste muette.",
-        desc: "Concevoir et piloter un lecteur réseau à moins de 200 € qui lit la médiathèque du NAS en qualité hi-fi et se pilote à la télécommande du téléviseur, sans l'aide d'un informaticien.",
-        tags: ['Gestion de projet', 'Raspberry Pi', 'Sécurité', 'Audio hi-fi'],
+          "Projet de BUT3 commandé par l'IUT, mené en binôme avec Matthias Zamidio ; j'en suis le chef de projet et le Scrum master. L'IUT a une médiathèque sans perte sur un NAS et une chaîne hi-fi dans sa salle d'écoute, mais rien ne les reliait : la musique restait stockée et la chaîne muette.",
+        desc: "Un lecteur multimédia à moins de 200 €, construit sur un Raspberry Pi, qui relie la médiathèque de l'IUT à sa chaîne d'écoute en qualité hi-fi (jusqu'à 24 bits / 192 kHz, sans rééchantillonnage) et se pilote à la télécommande du téléviseur.",
+        tags: ['Gestion de projet', 'Raspberry Pi', 'Linux embarqué', 'Audio hi-fi', 'RGPD'],
         skills: [
-          "Cahier des charges : scénarios d'usage, rôles et droits",
-          'Chaîne sans perte : NAS (SMB) → Raspberry Pi 4 → S/PDIF → DAC',
-          'Sécurité : SSH par clé, SMBv1 désactivé, VLAN dédié, NAS en lecture seule',
-          'Cadre légal : RGPD, droits de diffusion, licences logicielles',
-          "Mesure du signal S/PDIF à l'oscilloscope",
-          'Budget et choix du matériel',
+          'Cahier des charges, sprints agiles, Gantt et registre des risques',
+          'LibreELEC / Kodi sur Raspberry Pi 4',
+          'Sortie numérique S/PDIF, lecture bit-perfect, FLAC',
+          'Scripts shell sous BusyBox',
+          'Diagnostic par les journaux (kodi.log, dmesg)',
+          "RGPD, droit d'auteur et licences libres",
         ],
-        // A VALIDER par Mathis : etat d'avancement exact du lecteur.
         outcome:
-          "Un cahier des charges complet : six scénarios d'usage, des exigences de sécurité et de résilience, 21 exigences légales et un budget estimé à 150 €. Sur le premier montage, la sortie S/PDIF mesurée à l'oscilloscope (0,6 V crête à crête) est conforme à la norme.",
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+          "Le pilotage est en place : un cahier des charges complet (6 scénarios d'usage, 21 exigences légales), 7 sprints sur 28 séances, 15 livrables, 14 scénarios de recette et un registre de 10 risques. Le lecteur tourne sous LibreELEC avec la carte S/PDIF, extrait les CD audio en FLAC et copie les DVD non protégés en image disque. Le rangement automatique de la musique est conçu ; le raccordement au NAS, les tests avec des utilisateurs et la recette sont prévus pour janvier 2027.",
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Un petit lecteur audio m'a obligé à penser à tout ce qui l'entoure : l'utilisateur qui n'est pas informaticien, la sécurité du réseau de l'IUT, et même le droit de diffuser de la musique dans une salle.",
+          "Découvrir les outils multimédias open source et m'en servir pour monter un vrai système audiophile et vidéo m'a passionné. Penser à l'expérience de l'utilisateur final nous a donné encore plus envie de perfectionner le projet jusque dans les détails.",
       },
       {
         // Source : RT1/sae_203 (presentation de l'equipe : roles et planning).
@@ -383,9 +381,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           "Sous ma coordination, l'équipe a produit une interface web de suivi, une API pour les commandes et les fournisseurs, une base de données et des notifications par e-mail à chaque changement de statut d'une commande.",
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Mon premier rôle de chef de projet : découper le besoin du client en tâches et faire avancer quatre personnes au même rythme, sans écrire le code moi-même, m'a appris à organiser et à suivre le travail d'une équipe.",
+          "C'était mon premier rôle de chef de projet. Je n'écrivais pas le code, mais je devais découper le besoin du client en tâches et faire avancer quatre personnes au même rythme. J'y ai appris à organiser et à suivre le travail d'une équipe.",
       },
       {
         // Carte COMPACTE, volontairement : cv.ts ne contient rien de plus sur ce
@@ -517,9 +515,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Six zones running behind the two firewalls, administration restricted to the users zone, Apache web servers over HTTP and HTTPS behind an HAProxy load balancer that correctly alternates between both servers. IPsec VPN tunnel set up with another team and validated through the logs; configurations backed up after every session.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Every failure taught me something: simply moving a cable from one port to another triggered the Stormshield's anti-spoofing protection. Logging everything in a journal let me diagnose quickly and pick up where we left off from one session to the next.",
+          'This project showed me how hard it is to deploy a complete secure architecture in a short time while keeping outages to a minimum.',
       },
       {
         id: 'soc',
@@ -543,7 +541,7 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Four sources collected end to end. One Suricata decoder and five detection rules, each validated by a positive and a negative test; severity-based tuning brings critical IDS alerts down from 53 to 7 over a day. Six real alerts handled as GLPI tickets, including two false positives identified, with tuning proposed to prevent them.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti propose, valide tel quel par Mathis (2026-12-10).
         reflection:
           'Handling real alerts taught me that a SOC is not judged by its alert count: recognising a false positive and cutting the noise matters as much as detection.',
       },
@@ -570,7 +568,7 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Working multi-site network, sites linked by VPN, protected by firewalls and ACLs, then put to the test with penetration tests. Domain with Windows 10 clients joined, five business departments separated by organisational units, and a second domain controller. On Linux: a Samba 4 controller, Kerberos and NTLMv2 authentication verified.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti propose, valide tel quel par Mathis (2026-12-10).
         reflection:
           "Building the same directory on Windows and then on Linux showed me what sits behind Active Directory's wizards: DNS, Kerberos and LDAP.",
       },
@@ -597,9 +595,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Compromised three target machines (a Linux server, Windows 7 and 10 workstations) up to administrator privileges, exposing a chain of critical weaknesses: outdated services, misconfigurations and exposed secrets. Produced remediation recommendations: disabling obsolete protocols, applying patches, hardening configurations and monitoring logs.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "Taking the attacker's point of view changed how I see defence: understanding exactly where an infrastructure gives way made me want to move toward hardening and securing networks rather than pure offensive work.",
+          "Putting myself in the attacker's shoes changed how I see defence. Seeing how an infrastructure ends up giving way made me want to focus on hardening and securing networks rather than on offensive work.",
       },
       {
         id: 'siem-audit',
@@ -624,9 +622,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Hardened a Linux server: Lynis index from 60 to 82, CIS level 1 compliance from 66% to 82.4%, with no regression. Audited then fixed the directory: privileged-account risk brought down from 50 to 10 (PingCastle). Detections versioned in Git, with the Sigma rule as the single source of the alerts. Consolidated audit report comparing my manual analysis with that of a local AI model.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          'Measuring before and after every change reshaped how I harden a system: a score that climbs with no regression beats a list of settings applied blindly.',
+          'I got into the habit of measuring before and after every change. Watching the score go up without breaking anything reassures me far more than a list of settings applied without checking.',
       },
       {
         id: 'ebios-pssi',
@@ -650,34 +648,33 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Five priority risks addressed: phishing-borne ransomware, intrusion through an exposed service, Active Directory takeover, data exfiltration and payment fraud. The proposed measures bring the average risk down from 8.8 to 3.7 out of 16, with no critical residual risk, along with a twelve-month roadmap.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          'Moving from technical work to governance taught me to justify every measure by a risk: that is what makes a recommendation acceptable to management.',
+          'Moving from technical work to governance taught me to tie every measure to a specific risk. That is what lets management understand a recommendation and accept it.',
       },
       {
         id: 'hifiberry',
         index: '08',
         status: 'ongoing',
-        period: '2026 – ongoing',
-        title: 'SAÉ 5.01 — “Medialys” networked hi-fi music player',
+        period: 'Oct. 2026 – Jan. 2027',
+        title: 'SAÉ 5.01 & 5.02 — “Medialys” networked hi-fi media player',
         context:
-          "Final-year project in a pair, with Matthias Zamidio. The IUT has a lossless music library on a NAS and a hi-fi system in its listening room, but nothing to connect them: the music stays stored and the system stays silent.",
-        desc: "Designing and managing a network player under €200 that plays the NAS library in hi-fi quality and is controlled with the TV remote, with no IT help needed.",
-        tags: ['Project Management', 'Raspberry Pi', 'Security', 'Hi-fi Audio'],
+          "Final-year project commissioned by the IUT and carried out in a pair with Matthias Zamidio; I am the project manager and Scrum master. The IUT had a lossless music library on a NAS and a hi-fi system in its listening room, but nothing connected them: the music stayed stored and the system stayed silent.",
+        desc: "A media player under €200, built on a Raspberry Pi, that connects the IUT's library to its listening system in hi-fi quality (up to 24-bit / 192 kHz, no resampling) and is controlled with the TV remote.",
+        tags: ['Project Management', 'Raspberry Pi', 'Embedded Linux', 'Hi-fi Audio', 'GDPR'],
         skills: [
-          'Specifications: use cases, roles and permissions',
-          'Lossless chain: NAS (SMB) → Raspberry Pi 4 → S/PDIF → DAC',
-          'Security: key-based SSH, SMBv1 disabled, dedicated VLAN, read-only NAS',
-          'Legal framework: GDPR, performance rights, software licences',
-          'Measuring the S/PDIF signal with an oscilloscope',
-          'Budget and hardware choices',
+          'Specifications, agile sprints, Gantt chart and risk register',
+          'LibreELEC / Kodi on a Raspberry Pi 4',
+          'S/PDIF digital output, bit-perfect playback, FLAC',
+          'Shell scripting on BusyBox',
+          'Troubleshooting from logs (kodi.log, dmesg)',
+          'GDPR, copyright and open-source licences',
         ],
-        // A VALIDER par Mathis : etat d'avancement exact du lecteur.
         outcome:
-          'Complete specifications: six use cases, security and resilience requirements, 21 legal requirements and a budget estimated at €150. On the first build, the S/PDIF output measured with an oscilloscope (0.6 V peak to peak) meets the standard.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+          "Project management is in place: complete specifications (6 use cases, 21 legal requirements), 7 sprints over 28 sessions, 15 deliverables, 14 acceptance scenarios and a register of 10 risks. The player runs LibreELEC with the S/PDIF board, rips audio CDs to FLAC and copies unprotected DVDs to disk images. Automatic music tagging is designed; connecting to the NAS, user testing and acceptance are planned for January 2027.",
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "A small audio player made me think about everything around it: a user who is not technical, the security of the IUT network, and even the right to play music in a room.",
+          "Discovering open-source media tools and using them to build a genuine audiophile and video system was fascinating. Keeping the end user's experience in mind made us all the more determined to polish the project down to the last detail.",
       },
       {
         id: 'sae203-commandes',
@@ -698,9 +695,9 @@ export const cv: Record<Lang, CvContent> = {
         ],
         outcome:
           'Under my coordination, the team produced a web tracking interface, an API for orders and suppliers, a database and email notifications whenever an order changes status.',
-        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Ressenti de Mathis, legerement reformule (valide le 2026-12-10).
         reflection:
-          "My first role as project manager: breaking the client's needs down into tasks and keeping four people moving at the same pace, without writing the code myself, taught me how to organise and follow a team's work.",
+          "It was my first time as project manager. I wasn't writing the code, but I had to break the client's needs down into tasks and keep four people moving at the same pace. It taught me how to organise and follow a team's work.",
       },
       {
         // Carte compacte : voir le commentaire de la version FR.

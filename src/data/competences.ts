@@ -542,53 +542,62 @@ export const TASKS: readonly Task[] = [
     },
   },
 
-  // --- SAE 5.01, lecteur hi-fi Medialys (doc "SAE501" du Drive RT), en binome
+  // --- SAE 5.01 & 5.02, Medialys (recapitulatif de Mathis + doc "SAE501").
+  // Uniquement le realise : le concu et le prevu restent hors des taches.
   {
     source: 'hifiberry',
-    skills: ['gestionprojet', 'equipe', 'communication'],
+    skills: ['gestionprojet', 'communication'],
     text: {
-      fr: "Rédiger en binôme le cahier des charges « Medialys » : scénarios d'usage, rôles, droits et contraintes",
-      en: 'Wrote the “Medialys” specifications as a pair: use cases, roles, permissions and constraints',
+      fr: "Rédiger le cahier des charges complet : 6 scénarios d'usage, droits de 4 acteurs, 21 exigences légales",
+      en: 'Wrote the complete specifications: 6 use cases, permissions for 4 actors, 21 legal requirements',
+    },
+  },
+  {
+    source: 'hifiberry',
+    skills: ['gestionprojet', 'equipe'],
+    text: {
+      fr: 'Piloter le binôme en chef de projet et Scrum master : 7 sprints sur 28 séances, Gantt, 15 livrables, 10 risques suivis',
+      en: 'Led the pair as project manager and Scrum master: 7 sprints over 28 sessions, Gantt chart, 15 deliverables, 10 tracked risks',
+    },
+  },
+  {
+    source: 'hifiberry',
+    skills: ['gestionprojet', 'diagnostic'],
+    text: {
+      fr: "Gérer un changement d'exigence (lire aussi la vidéo) : comparer cinq systèmes et passer de moOde à LibreELEC",
+      en: 'Handled a change in requirements (video playback too): compared five systems and moved from moOde to LibreELEC',
     },
   },
   {
     source: 'hifiberry',
     skills: ['raspberry', 'linux'],
     text: {
-      fr: 'Concevoir la chaîne de lecture sans perte : NAS en SMB, Raspberry Pi 4 et carte S/PDIF reliée au DAC',
-      en: 'Designed the lossless playback chain: NAS over SMB, Raspberry Pi 4 and an S/PDIF board feeding the DAC',
+      fr: 'Installer LibreELEC sur un Raspberry Pi 4 et activer la carte S/PDIF pour une lecture sans transformation',
+      en: 'Installed LibreELEC on a Raspberry Pi 4 and enabled the S/PDIF board for untouched, bit-perfect playback',
     },
   },
   {
     source: 'hifiberry',
-    skills: ['durcissement', 'iam', 'segmentation'],
+    skills: ['scripting', 'linux'],
     text: {
-      fr: 'Définir la sécurité du lecteur : SSH par clé, SMBv1 désactivé, compte NAS en lecture seule, VLAN dédié aux objets connectés',
-      en: "Defined the player's security: key-based SSH, SMBv1 disabled, read-only NAS account, dedicated IoT VLAN",
+      fr: 'Écrire un script shell de copie de DVD non protégés en image disque, lancé depuis Kodi',
+      en: 'Wrote a shell script that copies unprotected DVDs to disk images, launched from Kodi',
     },
   },
   {
     source: 'hifiberry',
-    skills: ['gouvernance'],
+    skills: ['diagnostic', 'linux'],
     text: {
-      fr: 'Prévoir la résilience : redémarrage seul après une coupure, réinstallation en moins de deux heures depuis une image',
-      en: 'Planned for resilience: automatic restart after a power cut, reinstall in under two hours from an image',
+      fr: "Remonter une panne d'extraction de CD par les journaux jusqu'à sa cause : une horloge fausse, corrigée par NTP",
+      en: 'Traced a CD-ripping failure through the logs to its root cause, a wrong clock, fixed with NTP',
     },
   },
   {
     source: 'hifiberry',
     skills: ['rigueur'],
     text: {
-      fr: 'Traduire le cadre légal (RGPD, droits de diffusion, licences) en 21 exigences vérifiables',
-      en: 'Turned the legal framework (GDPR, performance rights, licences) into 21 verifiable requirements',
-    },
-  },
-  {
-    source: 'hifiberry',
-    skills: ['diagnostic'],
-    text: {
-      fr: "Mesurer la sortie S/PDIF à l'oscilloscope et vérifier sa conformité à la norme",
-      en: 'Measured the S/PDIF output with an oscilloscope and checked it against the standard',
+      fr: "Intégrer le RGPD et le droit d'auteur au projet : journaux limités à 6 mois, services en ligne inutiles coupés",
+      en: 'Built GDPR and copyright into the project: logs kept 6 months at most, unneeded online services switched off',
     },
   },
 
