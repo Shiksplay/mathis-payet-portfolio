@@ -215,30 +215,32 @@ export const cv: Record<Lang, CvContent> = {
           "Traiter de vraies alertes m'a appris qu'un SOC ne se juge pas au nombre d'alertes : reconnaître un faux positif et réduire le bruit compte autant que détecter.",
       },
       {
-        // Source : compte rendu TP4 (annexes 1 a 7) et TD Samba 4 / Kerberos
-        // (RT2/SAE401). La ferme RDS et les scripts PowerShell, annonces en
-        // introduction du rapport mais sans annexe, ne sont PAS cites.
+        // Sources : compte rendu TP4 (annexes 1 a 7) et TD Samba 4 / Kerberos
+        // (RT2/SAE401), et l'experience « infrastructure multisite » du CV :
+        // Mathis a confirme que c'est la meme SAE. La ferme RDS et les scripts
+        // PowerShell, annonces dans le rapport mais sans annexe, ne sont PAS cites.
         id: 'sae401-ad',
         index: '04',
         status: 'completed',
-        period: 'Mars 2026',
-        title: 'SAÉ 4.Cyber.01 — Annuaire Active Directory sécurisé (Windows Server & Samba 4)',
+        period: 'Déc. 2025 – Mars 2026',
+        title: 'SAÉ 4.Cyber.01 — Infrastructure multisite sécurisée & Active Directory',
         context:
-          "SAÉ « Sécuriser un système d'information » du BUT2 : centraliser et sécuriser les identités d'une organisation, sous Windows Server en équipe de trois, puis sous Linux avec Samba 4.",
-        desc: "Mise en place d'un domaine Active Directory complet (annuaire, DNS, DHCP, groupes par service, stratégies de groupe durcies), puis du même service sous Linux avec un contrôleur de domaine Samba 4.",
-        tags: ['Active Directory', 'Windows Server', 'GPO', 'Samba 4', 'Kerberos'],
+          "SAÉ « Sécuriser un système d'information » du BUT2 : concevoir le réseau sécurisé d'une entreprise multisite et centraliser ses identités, sous Windows Server en équipe de trois, puis sous Linux avec Samba 4.",
+        desc: "Déploiement d'un réseau virtuel multisite relié par VPN, avec ses services et sa sécurité, puis d'un domaine Active Directory complet (annuaire, DNS, DHCP, groupes par service, stratégies de groupe durcies), repris sous Linux avec Samba 4.",
+        tags: ['Active Directory', 'VPN', 'Pare-feu', 'Windows Server', 'Samba 4'],
         skills: [
+          'Réseau virtuel multisite relié par VPN (VMware)',
+          'Proxy Squid, certificats SSL, accès RDP',
+          "Pare-feu, ACL & tests d'intrusion",
           "Windows Server : AD DS, DNS intégré à l'AD, DHCP",
           "Unités d'organisation, groupes de sécurité & partages (moindre privilège)",
           'GPO de mots de passe conformes aux recommandations ANSSI',
-          'Second contrôleur de domaine (continuité de service)',
-          'Intégration de postes clients Windows 10',
-          'Samba 4 en contrôleur de domaine (Linux)',
+          'Second contrôleur de domaine, postes Windows 10 intégrés',
+          'Samba 4 en contrôleur de domaine sous Linux (DNS, DHCP, NAT)',
           'Authentification Kerberos / NTLMv2, annuaire LDAP',
-          'Routage & NAT sous Linux',
         ],
         outcome:
-          "Domaine opérationnel avec postes Windows 10 intégrés, cinq services métier cloisonnés par unités d'organisation, groupes et partages dédiés, et un second contrôleur de domaine. Sous Linux : contrôleur Samba 4 avec DNS et DHCP, authentification Kerberos et NTLMv2 vérifiée, poste client joint au domaine.",
+          "Réseau multisite opérationnel, sites reliés par VPN, protégé par pare-feu et ACL puis éprouvé par des tests d'intrusion. Domaine avec postes Windows 10 intégrés, cinq services métier cloisonnés par unités d'organisation, et un second contrôleur de domaine. Sous Linux : contrôleur Samba 4, authentification Kerberos et NTLMv2 vérifiée.",
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
           "Monter le même annuaire sous Windows puis sous Linux m'a montré ce qu'il y a derrière les assistants de l'Active Directory : du DNS, du Kerberos et du LDAP.",
@@ -408,10 +410,12 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
+        // Meme SAE que le projet 04 (confirme par Mathis) : ici le resume,
+        // la-bas le detail. Ses taches sont rattachees au projet 04.
         id: 'xp-multisite',
         title: "Conception & déploiement d'une infrastructure réseau multisite sécurisée",
         org: 'IUT de La Réunion, BUT RT2',
-        type: 'Projet académique',
+        type: 'Projet académique — SAÉ 4.Cyber.01',
         period: 'Déc. 2025 – Mars 2026',
         bullets: [
           "Conception et déploiement d'un réseau virtuel pour une entreprise multisite avec VPN (VMware)",
@@ -544,24 +548,25 @@ export const cv: Record<Lang, CvContent> = {
         id: 'sae401-ad',
         index: '04',
         status: 'completed',
-        period: 'March 2026',
-        title: 'SAÉ 4.Cyber.01 — Secure Active Directory (Windows Server & Samba 4)',
+        period: 'Dec. 2025 – Mar. 2026',
+        title: 'SAÉ 4.Cyber.01 — Secure Multi-site Infrastructure & Active Directory',
         context:
-          'Second-year project "Securing an information system": centralising and securing an organisation\'s identities, on Windows Server in a team of three, then on Linux with Samba 4.',
-        desc: 'Set up a complete Active Directory domain (directory, DNS, DHCP, per-department groups, hardened group policies), then the same service on Linux with a Samba 4 domain controller.',
-        tags: ['Active Directory', 'Windows Server', 'GPO', 'Samba 4', 'Kerberos'],
+          'Second-year project "Securing an information system": designing the secure network of a multi-site company and centralising its identities, on Windows Server in a team of three, then on Linux with Samba 4.',
+        desc: 'Deployed a virtual multi-site network linked by VPN, with its services and security, then a complete Active Directory domain (directory, DNS, DHCP, per-department groups, hardened group policies), rebuilt on Linux with Samba 4.',
+        tags: ['Active Directory', 'VPN', 'Firewalling', 'Windows Server', 'Samba 4'],
         skills: [
+          'Virtual multi-site network linked by VPN (VMware)',
+          'Squid proxy, SSL certificates, RDP access',
+          'Firewalls, ACLs & penetration testing',
           'Windows Server: AD DS, AD-integrated DNS, DHCP',
           'Organisational units, security groups & shares (least privilege)',
           'Password GPOs following ANSSI recommendations',
-          'Second domain controller (service continuity)',
-          'Joining Windows 10 clients to the domain',
-          'Samba 4 as a domain controller (Linux)',
+          'Second domain controller, Windows 10 clients joined',
+          'Samba 4 as a domain controller on Linux (DNS, DHCP, NAT)',
           'Kerberos / NTLMv2 authentication, LDAP directory',
-          'Routing & NAT on Linux',
         ],
         outcome:
-          'Working domain with Windows 10 clients joined, five business departments separated by organisational units, dedicated groups and shares, and a second domain controller. On Linux: a Samba 4 controller with DNS and DHCP, Kerberos and NTLMv2 authentication verified, client machine joined to the domain.',
+          'Working multi-site network, sites linked by VPN, protected by firewalls and ACLs, then put to the test with penetration tests. Domain with Windows 10 clients joined, five business departments separated by organisational units, and a second domain controller. On Linux: a Samba 4 controller, Kerberos and NTLMv2 authentication verified.',
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
           "Building the same directory on Windows and then on Linux showed me what sits behind Active Directory's wizards: DNS, Kerberos and LDAP.",
@@ -721,7 +726,7 @@ export const cv: Record<Lang, CvContent> = {
         id: 'xp-multisite',
         title: 'Design & Deployment of a Secure Multi-site Network Infrastructure',
         org: 'IUT de La Réunion, BUT RT2',
-        type: 'Academic project',
+        type: 'Academic project — SAÉ 4.Cyber.01',
         period: 'Dec. 2025 – Mar. 2026',
         bullets: [
           'Designed and deployed a virtualized network for a multi-site company, including VPN connectivity (VMware)',

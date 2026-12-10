@@ -624,9 +624,10 @@ export const TASKS: readonly Task[] = [
     },
   },
 
-  // --- Experience : infrastructure multisite securisee (puces de l'experience)
+  // --- SAE 4.Cyber.01, partie reseau multisite (puces de l'experience du CV,
+  //     meme SAE que le projet 04)
   {
-    source: 'xp-multisite',
+    source: 'sae401-ad',
     skills: ['virtualisation', 'vpn'],
     text: {
       fr: "Concevoir et déployer le réseau virtuel d'une entreprise multisite, dont les sites sont reliés par VPN (VMware)",
@@ -634,7 +635,7 @@ export const TASKS: readonly Task[] = [
     },
   },
   {
-    source: 'xp-multisite',
+    source: 'sae401-ad',
     skills: ['adressage', 'dnsdhcp'],
     text: {
       fr: "Configurer l'adressage IP, le DHCP, les serveurs internes et l'interconnexion des équipements",
@@ -642,7 +643,7 @@ export const TASKS: readonly Task[] = [
     },
   },
   {
-    source: 'xp-multisite',
+    source: 'sae401-ad',
     skills: ['proxy', 'pki', 'ad'],
     text: {
       fr: "Mettre en place un proxy Squid, des certificats SSL, l'accès RDP et l'Active Directory",
@@ -650,7 +651,7 @@ export const TASKS: readonly Task[] = [
     },
   },
   {
-    source: 'xp-multisite',
+    source: 'sae401-ad',
     skills: ['parefeu', 'pentest'],
     text: {
       fr: "Sécuriser le réseau par pare-feu et ACL, puis l'éprouver par des tests d'intrusion",
