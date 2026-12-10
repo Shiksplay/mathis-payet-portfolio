@@ -261,21 +261,29 @@
   }
 
   /* Liste de mots separes par un point median (remplace les "pastilles"). */
+  /* Liste separee par des points. Chaque point est pose dans l'espace qui
+     precede son element ; celui d'un element qui ouvre une ligne tombe a
+     gauche de la liste et y est coupe : jamais de point orphelin en debut
+     de ligne quand la liste passe a la ligne. */
   .dotlist {
+    --dot-gap: 0.9rem;
     display: flex;
     flex-wrap: wrap;
-    column-gap: 0.9rem;
+    column-gap: var(--dot-gap);
     row-gap: 0.35rem;
+    overflow-x: clip;
   }
   .dotlist > li {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
   }
-  .dotlist > li + li::before {
+  .dotlist > li::before {
     content: '・';
+    position: absolute;
+    left: calc(var(--dot-gap) / -2);
+    transform: translateX(-50%);
     color: var(--color-blood);
-    margin-left: -0.9rem;
   }
 
   /* Carte "estampe" : fond vin, filet rouge, coin ivoire en ornement. */
