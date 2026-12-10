@@ -137,7 +137,7 @@ export const ui: Record<Lang, UiStrings> = {
       location: 'Basé à',
     },
     contact: {
-      intro: 'Une alternance, une question, un échange — je réponds rapidement.',
+      intro: 'Un stage, une question, un échange — je réponds rapidement.',
       emailLabel: 'E-mail',
       phoneLabel: 'Téléphone',
       linkedinLabel: 'LinkedIn',
@@ -217,7 +217,7 @@ export const ui: Record<Lang, UiStrings> = {
       location: 'Based in',
     },
     contact: {
-      intro: 'A work-study offer, a question, a conversation — I reply quickly.',
+      intro: 'An internship offer, a question, a conversation — I reply quickly.',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       linkedinLabel: 'LinkedIn',

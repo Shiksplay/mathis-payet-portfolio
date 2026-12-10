@@ -4,8 +4,8 @@ Landing page one-page présentant mon CV, avec une scène 3D persistante en
 arrière-plan (« Network Core ») et un switch de langue FR / EN. Site 100 %
 statique, sans backend.
 
-**Réseaux & Télécommunications — Cybersécurité** · Recherche d'alternance
-2026-2027 en administration et sécurité des réseaux.
+**Réseaux & Télécommunications — Cybersécurité** · Recherche de stage
+en administration et sécurité des réseaux, de mars à juin 2027.
 
 ---
 

@@ -54,7 +54,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const CONTENT = {
   name: 'Mathis Payet',
   title: 'RÉSEAUX & TÉLÉCOMMUNICATIONS — CYBERSÉCURITÉ',
-  availability: 'Alternance 2026-2027 — administration & sécurité des réseaux',
+  availability: 'Stage mars – juin 2027 — réseaux & sécurité',
   contact: 'mathis.payet@rt-iut.re',
 }
 

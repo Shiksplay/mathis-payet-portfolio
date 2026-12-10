@@ -124,12 +124,12 @@ export const cv: Record<Lang, CvContent> = {
     phone: '06 92 46 38 59',
     email: 'mathis.payet@rt-iut.re',
     linkedin: 'https://linkedin.com/in/mathis-payet-a45379341',
-    availability: 'Disponible pour une alternance — année scolaire 2026-2027',
+    availability: 'Disponible pour un stage de 14 semaines — mars à juin 2027',
     tagline: 'Étudiant passionné par la programmation et le développement',
     profile:
-      "Étudiant entrant en 3e année de BUT Réseaux et Télécommunications, parcours Cybersécurité, à l'IUT de La Réunion. Je recherche une alternance en administration et sécurité des réseaux pour l'année scolaire 2026-2027. Curieux et rigoureux, je souhaite mettre en pratique mes compétences en configuration, sécurisation et gestion d'infrastructures réseau au sein d'une équipe technique.",
+      "Étudiant en 3e année de BUT Réseaux et Télécommunications, parcours Cybersécurité, à l'IUT de La Réunion. Je recherche un stage de 14 semaines, de mars à juin 2027, en administration et sécurité des réseaux. Curieux et rigoureux, je souhaite mettre en pratique mes compétences en configuration, sécurisation et gestion d'infrastructures réseau au sein d'une équipe technique.",
     // ORDRE DE LA GALERIE : reseau et securite d'abord. La page sert une
-    // recherche d'alternance en administration et securite des reseaux — le
+    // recherche de stage en administration et securite des reseaux — le
     // premier projet lu doit etre celui qui parle a ce recruteur-la.
     projects: [
       {
@@ -461,10 +461,10 @@ export const cv: Record<Lang, CvContent> = {
     phone: '+262 6 92 46 38 59',
     email: 'mathis.payet@rt-iut.re',
     linkedin: 'https://linkedin.com/in/mathis-payet-a45379341',
-    availability: 'Available for a work-study program — 2026-2027 academic year',
+    availability: 'Available for a 14-week internship — March to June 2027',
     tagline: 'Student passionate about programming and software development',
     profile:
-      'Third-year student in the Networks & Telecommunications program (BUT RT), Cybersecurity track, at IUT de La Réunion. Looking for a work-study position in network administration and security for the 2026-2027 academic year. Curious and rigorous, I want to put my configuration, hardening, and network infrastructure management skills into practice within a technical team.',
+      'Third-year student in the Networks & Telecommunications program (BUT RT), Cybersecurity track, at IUT de La Réunion. Looking for a 14-week internship in network administration and security, from March to June 2027. Curious and rigorous, I want to put my configuration, hardening, and network infrastructure management skills into practice within a technical team.',
     // Meme ordre qu'en FR : reseau et securite d'abord.
     projects: [
       {
