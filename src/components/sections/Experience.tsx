@@ -1,52 +1,60 @@
-import { Reveal } from '@/components/ui/Reveal'
+import { Bloom } from '@/components/flora/Bloom'
 import { SectionShell } from '@/components/ui/SectionShell'
-import { TiltCard } from '@/components/ui/TiltCard'
 import { useCv } from '@/hooks/useCv'
 
+/**
+ * Experiences en cartes collantes qui s'empilent : chaque carte se fige sous
+ * la nav, la suivante vient la recouvrir, et la precedente recule dans l'ombre
+ * (`data-stack`, voir useScrollFx). Sans animation, ce sont des cartes
+ * empilees normalement.
+ */
 export function Experience() {
   const { c, t } = useCv()
 
   return (
-    <SectionShell id="experience" index="02" title={t.headings.experience}>
-      {/* Timeline : un filet vertical continu, un noeud par entree. La liste
-          est un <ol> — l'ordre chronologique porte du sens. */}
-      <ol className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-px before:bg-gradient-to-b before:from-accent/45 before:via-hairline before:to-transparent sm:space-y-8">
-        {c.experiences.map((xp, index) => (
-          <li key={xp.title} className="relative pl-9 sm:pl-12">
-            {/* Noeud de la timeline, aligne sur le filet. */}
-            <span
-              aria-hidden="true"
-              className="absolute top-8 left-0 flex size-[15px] items-center justify-center rounded-full border border-accent/35 bg-abyss"
-            >
-              <span className="size-[5px] rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
-            </span>
-
-            <Reveal delay={index * 0.1}>
-              <TiltCard className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                  <p className="label-mono text-accent/80">{xp.period}</p>
-                  <p className="label-mono">{xp.type}</p>
+    <SectionShell
+      id="experience"
+      index="02"
+      kanji="道"
+      title={t.headings.experience}
+      transition="shoji"
+      decor={
+        <Bloom kind="amaryllis" variant={0} parallax={0.3} spin={30} className="absolute top-[38%] -left-[14%] w-[min(48vw,32rem)] opacity-45" />
+      }
+    >
+      <ol className="space-y-8">
+        {c.experiences.map((xp, i) => (
+          <li key={xp.title} className="sticky" style={{ top: `calc(6rem + ${i * 1.5}rem)` }}>
+            <article data-stack className="card origin-top p-6 sm:p-10 lg:p-14">
+              <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+                <div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <p className="label text-scarlet">{xp.period}</p>
+                    <p className="label">{xp.type}</p>
+                  </div>
+                  <h3 className="mt-6 font-display text-[clamp(1.9rem,3.4vw,3.2rem)] leading-[1.08] tracking-[-0.01em] text-text">
+                    {xp.title}
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-dim">{xp.org}</p>
                 </div>
 
-                <h3 className="mt-4 font-display text-xl leading-snug font-semibold text-ink sm:text-2xl">
-                  {xp.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{xp.org}</p>
-
-                <ul className="mt-6 space-y-3">
+                <ul className="space-y-4 self-end">
                   {xp.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3.5 text-[15px] leading-relaxed text-ink/80">
-                      {/* Puce en accent, alignee sur la premiere ligne de texte. */}
-                      <span
-                        aria-hidden="true"
-                        className="mt-[9px] size-1 shrink-0 rounded-full bg-accent/70"
-                      />
+                    <li key={bullet} className="flex gap-4 border-t border-line pt-4 text-[15px] leading-relaxed text-text/90">
+                      <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 rotate-45 bg-blood" />
                       <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
-              </TiltCard>
-            </Reveal>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-5 bottom-2 font-display text-[clamp(4rem,9vw,8rem)] leading-none text-bordeaux/60 sm:right-10"
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </article>
           </li>
         ))}
       </ol>

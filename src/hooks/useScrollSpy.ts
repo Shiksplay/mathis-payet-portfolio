@@ -3,41 +3,42 @@ import { SECTION_IDS } from '@/data/sections'
 import { useAppStore } from '@/store/useAppStore'
 
 /**
- * Scrollspy base sur IntersectionObserver.
+ * Section active = celle qui contient la ligne mediane de l'ecran.
  *
- * On observe toutes les sections avec une bande de detection centree sur le
- * viewport (`rootMargin` negatif en haut et en bas) : la section "active" est
- * celle qui occupe le milieu de l'ecran, ce qui donne un indicateur de nav
- * beaucoup plus stable qu'un simple calcul d'offset au scroll.
+ * Calcul direct (getBoundingClientRect, une fois par frame au plus) plutot
+ * qu'un IntersectionObserver : avec une section tres haute — la galerie
+ * epinglee fait plusieurs ecrans — le ratio d'intersection ne franchit
+ * jamais les seuils, l'observer ne se redeclenche pas et la nav restait
+ * bloquee sur la section precedente.
  */
 export function useScrollSpy(): void {
   const setActiveSection = useAppStore((s) => s.setActiveSection)
 
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
-    )
-    if (elements.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // On retient l'entree la plus visible parmi celles qui intersectent.
-        let best: IntersectionObserverEntry | null = null
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          if (best === null || entry.intersectionRatio > best.intersectionRatio) {
-            best = entry
-          }
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const mid = window.innerHeight / 2
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const r = el.getBoundingClientRect()
+        if (r.top <= mid && r.bottom > mid) {
+          setActiveSection(id)
+          return
         }
-        if (best) setActiveSection(best.target.id)
-      },
-      {
-        rootMargin: '-45% 0px -45% 0px',
-        threshold: [0, 0.25, 0.5, 0.75, 1],
-      },
-    )
-
-    for (const el of elements) observer.observe(el)
-    return () => observer.disconnect()
+      }
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [setActiveSection])
 }

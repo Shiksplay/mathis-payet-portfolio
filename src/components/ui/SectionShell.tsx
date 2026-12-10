@@ -1,144 +1,134 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { DisplayHeading } from './DisplayHeading'
+import { BrushStroke, InkRule } from './Ink'
+
+/**
+ * Transitions d'entree de section (jouees une fois, voir `useScrollFx`) :
+ *   brush  un coup de pinceau rouge balaie la section et la decouvre
+ *   shoji  deux portes coulissantes s'ouvrent
+ *   ink    la section apparait dans une tache d'encre qui s'etend
+ *   slash  une coupe diagonale, puis les deux moities du voile s'ecartent
+ */
+export type SectionTransition = 'brush' | 'shoji' | 'ink' | 'slash'
+
+/**
+ * Calque de transition. Invisible par defaut (`invisible`) : sans JS ou sous
+ * animations reduites, il n'existe pas visuellement. `useScrollFx` le rend
+ * visible "ferme" au chargement, puis l'ouvre a l'entree dans l'ecran.
+ */
+export function TransitionLayer({ type }: { type: SectionTransition }) {
+  if (type === 'ink') return null // agit directement sur le contenu (clip-path)
+  return (
+    <div aria-hidden="true" data-tr-layer className="pointer-events-none invisible absolute inset-0 z-30 overflow-hidden">
+      {type === 'shoji' ? (
+        <>
+          <div data-tr-a className="shoji absolute inset-y-0 left-0 w-1/2 border-r-2 border-bordeaux" />
+          <div data-tr-b className="shoji absolute inset-y-0 right-0 w-1/2 border-l-2 border-bordeaux" />
+        </>
+      ) : null}
+      {type === 'brush' ? (
+        <>
+          <div data-tr-cover className="absolute inset-0 bg-night" />
+          <div data-tr-brush className="absolute inset-x-[-6%] top-[2%] h-[min(60vh,34rem)]">
+            <BrushStroke seed={7} className="size-full" />
+          </div>
+        </>
+      ) : null}
+      {type === 'slash' ? (
+        <>
+          <div data-tr-a className="absolute inset-0 bg-night [clip-path:polygon(0_0,100%_0,100%_38%,0_62%)]" />
+          <div data-tr-b className="absolute inset-0 bg-night [clip-path:polygon(0_62%,100%_38%,100%_100%,0_100%)]" />
+          <svg data-tr-line viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full [clip-path:inset(0_100%_0_0)]">
+            <line x1="0" y1="62" x2="100" y2="38" stroke="var(--color-scarlet)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </>
+      ) : null}
+    </div>
+  )
+}
 
 interface SectionShellProps {
   id: string
-  /** Numero affiche en monospace (ex. "02"). */
+  /** Numero affiche en tete (ex. "02"). */
   index: string
   title: string
-  /** Ligne d'accroche courte sous le titre, optionnelle. */
+  /** Kanji decoratif, ecrit verticalement a droite du titre. */
+  kanji: string
   kicker?: string
   children: ReactNode
   className?: string
-  /** Contenu pleine largeur (galerie horizontale) au lieu de la colonne de lecture. */
-  wide?: boolean
-  /**
-   * Pose un aplat pleine largeur derriere TOUTE la section, filets compris.
-   * Sert a detacher une section du reste de la page — la galerie de projets
-   * cesse alors de flotter sur la scene 3D et devient une piece a part.
-   */
-  surface?: boolean
+  /** Fleurs et ornements en arriere-plan de la section. */
+  decor?: ReactNode
+  transition?: SectionTransition
 }
 
 /**
- * Enveloppe commune a toutes les sections de contenu.
+ * Enveloppe commune des sections.
  *
- * STRUCTURE (inspiree des sites editoriaux type landonorris.com)
- * --------------------------------------------------------------
- *   1. un filet pleine largeur avec le numero et le nom de la section ;
- *   2. un titre display surdimensionne qui occupe toute la largeur ;
- *   3. le contenu, ramene dans une colonne de lecture etroite.
- *
- * Le contraste d'echelle entre (2) et (3) est ce qui fait respirer la page :
- * une affirmation enorme, puis du texte a taille confortable. Le CV reste
- * parfaitement lisible — on ne sacrifie pas la lecture a l'effet.
- *
- * Semantique : un <section> etiquete par son <h2> via `aria-labelledby`.
+ *   index + trait          | kanji vertical
+ *   TITRE GEANT.           |
+ *   ~~~~~~ trait de pinceau ~~~~~~
+ *   contenu
  */
-export function SectionShell({
-  id,
-  index,
-  title,
-  kicker,
-  children,
-  className,
-  wide = false,
-  surface = false,
-}: SectionShellProps) {
+export function SectionShell({ id, index, title, kanji, kicker, children, className, decor, transition }: SectionShellProps) {
   const titleId = `${id}-title`
-
   return (
     <section
       id={id}
       aria-labelledby={titleId}
-      className={cn('relative py-20 sm:py-28 md:py-36', className)}
+      data-transition={transition}
+      className={cn('relative py-24 sm:py-32 lg:py-40', className)}
     >
-      {/* APLAT DE SECTION — la section est deja `relative`, donc une couche en
-          `inset-0` couvre exactement sa boite, padding compris : pleine largeur
-          sans aucune marge negative a maintenir.
-
-          AUCUN `backdrop-filter` ICI, volontairement. Un flou sur une surface
-          de cette taille coute cher a chaque frame de scroll, et la page a deja
-          son budget GPU parti dans la scene 3D. Une teinte opaque et la grille
-          technique suffisent a marquer la rupture, pour zero cout de rendu. */}
-      {surface ? (
+      {decor ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 border-y border-hairline bg-deep/45" />
-          <div className="absolute inset-0 grid-blueprint opacity-60" />
-          {/* Halo haut : marque l'entree dans la galerie. */}
-          <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-accent/[0.07] to-transparent" />
+          {decor}
         </div>
       ) : null}
-      {/* ---------- Bandeau de titre, pleine largeur ---------- */}
-      <div className="mx-auto max-w-[110rem] px-6 sm:px-10">
-        <div className="flex items-center gap-5 border-t border-hairline pt-5">
-          <span aria-hidden="true" className="font-mono text-xs text-accent">
-            {index}
+
+      <div data-tr-target className="relative mx-auto max-w-[96rem] px-5 sm:px-10">
+        <div className="flex items-start justify-between gap-6 pb-8 sm:pb-10">
+          <div className="min-w-0">
+            <p className="label flex items-center gap-4 text-scarlet">
+              <span>{index}</span>
+              <span aria-hidden="true" className="h-px w-10 bg-blood" />
+              {kicker ? <span className="text-dim max-sm:hidden">{kicker}</span> : null}
+            </p>
+            <h2
+              id={titleId}
+              data-reveal
+              className="mt-5 font-display text-[clamp(3rem,9.5vw,9rem)] leading-[0.95] tracking-[-0.02em] text-text"
+            >
+              <span className="reveal-mask">
+                <span>
+                  {title}
+                  <span className="text-blood">.</span>
+                </span>
+              </span>
+            </h2>
+          </div>
+          <span aria-hidden="true" className="kanji shrink-0 pt-2 text-xl text-bone/55 sm:text-3xl">
+            {kanji}
           </span>
-          <span aria-hidden="true" className="h-px flex-1 bg-hairline/70" />
-          {kicker ? (
-            <span className="label-mono hidden sm:inline">{kicker}</span>
-          ) : null}
         </div>
+        <InkRule seed={Number(index) || 1} />
 
-        <DisplayHeading
-          id={titleId}
-          text={title}
-          className="mt-7 text-ink sm:mt-9"
-        />
+        <div className="mt-14 sm:mt-20">{children}</div>
       </div>
 
-      {/* ---------- Contenu ---------- */}
-      <div
-        className={cn(
-          'mt-14 px-6 sm:mt-20 sm:px-10',
-          // La colonne de lecture est decalee a droite et plafonnee : la
-          // longueur de ligne reste confortable meme sur tres grand ecran.
-          wide ? 'mx-auto max-w-[110rem]' : 'mx-auto max-w-6xl lg:pl-[16.666%]',
-        )}
-      >
-        {children}
-      </div>
+      {transition ? <TransitionLayer type={transition} /> : null}
     </section>
   )
 }
 
-/**
- * Bandeau defilant entre deux sections.
- *
- * Emprunte au vocabulaire des sites de sport automobile : une bande de texte
- * en capitales qui glisse en continu, purement rythmique. Elle sert de
- * respiration entre deux blocs de contenu dense.
- *
- * Le contenu est duplique deux fois et la piste translatee de -50 % : la
- * boucle est donc invisible. `aria-hidden` car c'est un ornement, pas de
- * l'information.
- */
-export function Marquee({ items }: { items: string[] }) {
-  // Duplique la liste : la seconde moitie prend le relais quand la premiere
-  // sort du cadre, ce qui rend la boucle continue.
-  const track = [...items, ...items]
-
+/** Decoupe un texte en mots `.w`, que `data-fill` allume au fil du scroll. */
+export function Words({ text }: { text: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className="relative overflow-hidden border-y border-hairline/60 py-4 select-none"
-      style={{
-        // Les extremites s'effacent : la bande ne "coupe" pas net sur les bords.
-        maskImage: 'linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)',
-      }}
-    >
-      <div className="animate-marquee flex w-max items-center gap-10">
-        {track.map((item, i) => (
-          <span key={i} className="flex items-center gap-10">
-            <span className="font-mono text-[11px] tracking-[0.3em] whitespace-nowrap text-muted/70 uppercase">
-              {item}
-            </span>
-            <span className="size-1 shrink-0 rounded-full bg-accent/50" />
-          </span>
-        ))}
-      </div>
-    </div>
+    <>
+      {text.split(' ').map((word, i) => (
+        <span key={i} className="w">
+          {word}{' '}
+        </span>
+      ))}
+    </>
   )
 }

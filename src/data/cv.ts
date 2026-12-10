@@ -10,7 +10,31 @@ export type Lang = 'fr' | 'en'
 
 export const LANGS: readonly Lang[] = ['fr', 'en'] as const
 
+/**
+ * Identifiant stable d'un projet, d'une experience ou d'un engagement.
+ *
+ * Il ne change pas quand on renumerote la galerie ou qu'on traduit un titre :
+ * c'est par lui que le moteur de competences (`competences.ts`) rattache
+ * chaque tache a sa realisation. Ajouter une realisation = ajouter son id ici.
+ */
+export type SourceId =
+  | 'stage-region'
+  | 'double-parefeu'
+  | 'soc'
+  | 'sae401-ad'
+  | 'pentest'
+  | 'siem-audit'
+  | 'ebios-pssi'
+  | 'hifiberry'
+  | 'sae203-commandes'
+  | 'sae102-iot'
+  | 'xp-stage'
+  | 'xp-multisite'
+  | 'act-24h'
+  | 'act-concours'
+
 export interface Experience {
+  id: SourceId
   title: string
   org: string
   type: string
@@ -25,6 +49,7 @@ export interface Education {
 }
 
 export interface Activity {
+  id: SourceId
   title: string
   period: string
   desc: string
@@ -49,6 +74,7 @@ export interface LanguageSkill {
  * lignes sans casser la section, et enrichi plus tard.
  */
 export interface Project {
+  id: SourceId
   /** Numero de reference du projet dans la galerie ("01", "02"...). */
   index: string
   title: string
@@ -83,9 +109,8 @@ export interface CvContent {
   projects: Project[]
   experiences: Experience[]
   education: Education[]
-  /** Cle = nom de categorie (traduit), valeur = liste de competences. */
-  skills: Record<string, string[]>
-  softSkills: string[]
+  // Les competences ne sont plus ici : elles vivent dans `competences.ts`,
+  // rattachees aux taches qui les prouvent (moteur de competences).
   activities: Activity[]
   languages: LanguageSkill[]
   interests: string[]
@@ -108,19 +133,20 @@ export const cv: Record<Lang, CvContent> = {
     // premier projet lu doit etre celui qui parle a ce recruteur-la.
     projects: [
       {
+        id: 'stage-region',
         index: '01',
         status: 'completed',
         period: 'Avril – Juin 2026',
         title: 'Infrastructure réseau des lycées — Région Réunion',
         context:
           "Stage de BUT2 au service E-éducation de la Direction de l'Éducation et de la Vie Lycéenne (DEVL), sur le parc des lycées publics réunionnais.",
-        desc: 'Administration, déploiement et maintenance sur le terrain des réseaux des lycées : commutation, mobilité Wi-Fi, téléphonie sur IP et gestion de parc.',
+        desc: 'Administration, déploiement et maintenance sur le terrain des réseaux des lycées : commutation, mobilité Wi-Fi, téléphonie sur IP et gestion de parc.',
         tags: ['Réseau', 'Switching', 'Wi-Fi', 'ToIP', 'GLPI'],
         skills: [
           'Commutateurs HPE 2510/2530 & Aruba 6000/6100 (CLI SSH/Console)',
           'Contrôleurs Aruba Instant On & Ubiquiti UniFi',
           'VLANs, trunks, SNMP',
-          'Bornes Wi-Fi : adoption contrôleur + installation physique',
+          'Bornes Wi-Fi : adoption contrôleur + installation physique',
           'Brassage cuivre RJ45 & fibre optique',
           'GLPI 9 / FusionInventory',
           'Serveur ToIP Asterisk (PJSIP, Yealink SIP-T33G, Linphone)',
@@ -129,7 +155,93 @@ export const cv: Record<Lang, CvContent> = {
           "Inventaire GLPI mis à jour sur 43 lycées (IP et modèles), déploiement de bornes Wi-Fi avec couverture de l'internat de Roland Garros, remplacement de switchs défectueux (2530 → Aruba 1830 reconfigurés), et mise en service d'un serveur ToIP de secours au lycée Ambroise Vollard — appels validés entre softphone Linphone et postes physiques.",
         // Tire du bilan de la soutenance de stage : ce sont ses mots.
         reflection:
-          "Ce stage a confirmé mon intérêt pour les réseaux : passer de la configuration en ligne de commande au brassage des baies m'a montré concrètement ce que représente l'administration d'un parc à grande échelle.",
+          "Ce stage a confirmé mon intérêt pour les réseaux : passer de la configuration en ligne de commande au brassage des baies m'a montré concrètement ce que représente l'administration d'un parc à grande échelle.",
+      },
+      {
+        // Source : journal de TP de l'equipe 6 (RT3/R509 CYBER). Aucune
+        // adresse, aucun numero de serie ni identifiant sur la page publique.
+        id: 'double-parefeu',
+        index: '02',
+        status: 'ongoing',
+        period: 'Déc. 2026 – en cours',
+        title: 'Architecture sécurisée à deux niveaux de pare-feu (Stormshield + Fortigate)',
+        context:
+          'TP du module R5.Cyber.09 (Architectures sécurisées), mené en équipe sur du matériel réel : un Fortigate 60F en frontal, un Stormshield SN310 en pare-feu interne et un commutateur cœur de réseau.',
+        desc: "Conception et déploiement d'une architecture cloisonnée en zones (DMZ, serveurs web, infrastructure, relais, utilisateurs), reliées par des VLAN 802.1Q et filtrées par deux pare-feu de constructeurs différents.",
+        tags: ['Pare-feu', 'Stormshield', 'Fortigate', 'VLAN', 'VPN IPsec'],
+        skills: [
+          'Pare-feu Stormshield SNS : interfaces, filtrage, administration restreinte',
+          'Pare-feu Fortigate 60F',
+          'VLAN 802.1Q & trunks sur le switch cœur',
+          "Plan d'adressage & matrice des flux",
+          'Répartition de charge HAProxy (Apache HTTP/HTTPS)',
+          'VPN IPsec site à site',
+          'Annuaire LDAP pour les comptes administrateurs',
+          'Synchronisation NTP & journalisation',
+        ],
+        outcome:
+          "Six zones en service derrière les deux pare-feu, administration limitée à la zone utilisateurs, serveurs web Apache en HTTP et HTTPS derrière un répartiteur HAProxy qui alterne bien entre les deux serveurs. Tunnel VPN IPsec monté avec une autre équipe et validé par les journaux ; configurations sauvegardées à chaque séance.",
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        // Tiree d'un incident reel du journal (etape 1).
+        reflection:
+          "Chaque panne m'a appris quelque chose : déplacer un simple câble d'un port à l'autre a déclenché l'anti-usurpation d'adresse du Stormshield. Tout consigner dans un journal m'a permis de diagnostiquer vite et de reprendre d'une séance à l'autre.",
+      },
+      {
+        // Source : README, etat d'avancement et comptes rendus TP1-TP3
+        // (RT3/R511 CYBER).
+        id: 'soc',
+        index: '03',
+        status: 'completed',
+        period: 'Sept. – Nov. 2026',
+        title: 'Supervision de la sécurité & SOC niveau 1 (Wazuh + Suricata)',
+        context:
+          'Module R5.Cyber.11 (Supervision de la sécurité), en équipe de trois : une chaîne de cybersurveillance reproductible sur quatre machines virtuelles.',
+        desc: "Collecte des journaux Linux, Windows et pare-feu dans le SIEM Wazuh, détection réseau par l'IDS Suricata sur OPNsense, puis traitement des alertes comme un analyste SOC de niveau 1.",
+        tags: ['SOC', 'SIEM', 'Wazuh', 'Suricata', 'OPNsense'],
+        skills: [
+          'SIEM Wazuh : agents Linux & Windows, réception syslog',
+          'IDS Suricata sur le pare-feu OPNsense',
+          'Décodeurs & règles de détection Wazuh',
+          'Tests positifs et négatifs (wazuh-logtest)',
+          'Dashboard SOC (Wazuh Dashboard)',
+          "Ticketing GLPI & workflow de traitement d'incident",
+          'Synchronisation NTP (chrony)',
+          'Scripts Python & PowerShell',
+        ],
+        outcome:
+          'Quatre sources remontées de bout en bout. Un décodeur Suricata et cinq règles de détection, chacune validée par un test positif et un test négatif ; le réglage par sévérité ramène les alertes IDS critiques de 53 à 7 sur une journée. Six alertes réelles traitées en tickets GLPI, dont deux faux positifs identifiés, avec des réglages proposés pour les éviter.',
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          "Traiter de vraies alertes m'a appris qu'un SOC ne se juge pas au nombre d'alertes : reconnaître un faux positif et réduire le bruit compte autant que détecter.",
+      },
+      {
+        // Source : compte rendu TP4 (annexes 1 a 7) et TD Samba 4 / Kerberos
+        // (RT2/SAE401). La ferme RDS et les scripts PowerShell, annonces en
+        // introduction du rapport mais sans annexe, ne sont PAS cites.
+        id: 'sae401-ad',
+        index: '04',
+        status: 'completed',
+        period: 'Mars 2026',
+        title: 'SAÉ 4.Cyber.01 — Annuaire Active Directory sécurisé (Windows Server & Samba 4)',
+        context:
+          "SAÉ « Sécuriser un système d'information » du BUT2 : centraliser et sécuriser les identités d'une organisation, sous Windows Server en équipe de trois, puis sous Linux avec Samba 4.",
+        desc: "Mise en place d'un domaine Active Directory complet (annuaire, DNS, DHCP, groupes par service, stratégies de groupe durcies), puis du même service sous Linux avec un contrôleur de domaine Samba 4.",
+        tags: ['Active Directory', 'Windows Server', 'GPO', 'Samba 4', 'Kerberos'],
+        skills: [
+          "Windows Server : AD DS, DNS intégré à l'AD, DHCP",
+          "Unités d'organisation, groupes de sécurité & partages (moindre privilège)",
+          'GPO de mots de passe conformes aux recommandations ANSSI',
+          'Second contrôleur de domaine (continuité de service)',
+          'Intégration de postes clients Windows 10',
+          'Samba 4 en contrôleur de domaine (Linux)',
+          'Authentification Kerberos / NTLMv2, annuaire LDAP',
+          'Routage & NAT sous Linux',
+        ],
+        outcome:
+          "Domaine opérationnel avec postes Windows 10 intégrés, cinq services métier cloisonnés par unités d'organisation, groupes et partages dédiés, et un second contrôleur de domaine. Sous Linux : contrôleur Samba 4 avec DNS et DHCP, authentification Kerberos et NTLMv2 vérifiée, poste client joint au domaine.",
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          "Monter le même annuaire sous Windows puis sous Linux m'a montré ce qu'il y a derrière les assistants de l'Active Directory : du DNS, du Kerberos et du LDAP.",
       },
       {
         // REGISTRE VOLONTAIRE : methodologie, competences et recommandations.
@@ -137,12 +249,13 @@ export const cv: Record<Lang, CvContent> = {
         // hashes, identifiants) n'a rien a faire sur une page publique — et ce
         // n'est pas ce qu'un recruteur securite y cherche. On decrit ce qui a
         // ete fait et appris, pas de quoi rejouer l'attaque.
-        index: '02',
+        id: 'pentest',
+        index: '05',
         status: 'completed',
         period: 'Nov. 2025 – Janv. 2026',
         title: "Audit technique & test d'intrusion (SAÉ cybersécurité)",
         context:
-          "SAÉ de découverte du pentesting : audit d'intrusion d'une infrastructure cible en laboratoire isolé, sur des environnements Linux et Windows.",
+          "SAÉ de découverte du pentesting : audit d'intrusion d'une infrastructure cible en laboratoire isolé, sur des environnements Linux et Windows.",
         desc: "Test d'intrusion mené de bout en bout, de la reconnaissance réseau jusqu'à la compromission du domaine, suivi d'un rapport d'audit et de recommandations.",
         tags: ['Pentest', 'Sécurité offensive', 'Nmap', 'Metasploit'],
         skills: [
@@ -155,19 +268,76 @@ export const cv: Record<Lang, CvContent> = {
           "Rédaction d'un rapport d'audit",
         ],
         outcome:
-          "Compromission de trois machines cibles (un serveur Linux, des postes Windows 7 et 10) jusqu'à l'obtention de privilèges administrateur, mettant en évidence une chaîne de vulnérabilités critiques : services obsolètes, mauvaises configurations et secrets exposés. Rédaction de recommandations de remédiation : désactivation des protocoles obsolètes, application des correctifs, durcissement des configurations et surveillance des journaux.",
+          "Compromission de trois machines cibles (un serveur Linux, des postes Windows 7 et 10) jusqu'à l'obtention de privilèges administrateur, mettant en évidence une chaîne de vulnérabilités critiques : services obsolètes, mauvaises configurations et secrets exposés. Rédaction de recommandations de remédiation : désactivation des protocoles obsolètes, application des correctifs, durcissement des configurations et surveillance des journaux.",
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
-          "Adopter le point de vue de l'attaquant a changé ma façon de voir la défense : comprendre par quoi une infrastructure cède m'a donné envie d'aller vers le durcissement et la sécurisation des réseaux plutôt que l'offensif pur.",
+          "Adopter le point de vue de l'attaquant a changé ma façon de voir la défense : comprendre par quoi une infrastructure cède m'a donné envie d'aller vers le durcissement et la sécurisation des réseaux plutôt que l'offensif pur.",
       },
       {
-        index: '03',
+        // Source : README et journaux des actes 2 et 3 (RT3/R510 CYBER).
+        // Chiffres repris tels quels des resultats cles.
+        id: 'siem-audit',
+        index: '06',
+        status: 'completed',
+        period: 'Oct. – Déc. 2026',
+        title: 'SIEM, détection as code & audit de sécurité',
+        context:
+          "Module R5.Cyber.10, en laboratoire sur l'infrastructure fictive d'une base scientifique (quatre machines virtuelles), en deux temps : détecter, puis auditer.",
+        desc: "Côté détection : des règles Sigma converties en requêtes Loki et en alertes Grafana envoyées sur Discord. Côté audit : contrôles de conformité, de vulnérabilités et de l'Active Directory, suivis du durcissement des machines.",
+        tags: ['SIEM', 'Sigma', 'Audit', 'Durcissement', 'CIS'],
+        skills: [
+          'SSO Active Directory ↔ Nextcloud (LDAP)',
+          'Règles Sigma → LogQL (Loki / Grafana)',
+          'Alerting as code & notifications Discord',
+          'Audit de conformité CIS (OpenSCAP) & Lynis',
+          'Durcissement Linux',
+          "Scan de vulnérabilités d'images Docker (Syft / Grype)",
+          'Audit Active Directory (PingCastle) & remédiation',
+          'Git pour versionner les détections',
+          "Rapport d'audit assisté par une IA locale (Ollama)",
+        ],
+        outcome:
+          "Serveur Linux durci : indice Lynis de 60 à 82, conformité CIS niveau 1 de 66 % à 82,4 %, sans aucune régression. Annuaire audité puis corrigé : risque lié aux comptes à privilèges ramené de 50 à 10 (PingCastle). Détections versionnées sous Git, avec la règle Sigma comme source unique des alertes. Rapport d'audit consolidé qui compare mon analyse manuelle à celle d'un modèle d'IA local.",
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          "Mesurer avant et après chaque modification a changé ma façon de durcir un système : un score qui monte sans régression vaut mieux qu'une liste de réglages appliqués à l'aveugle.",
+      },
+      {
+        // Source : PSSI AeroFret et classeur EBIOS RM (RT3/SAE5.CYBER03).
+        id: 'ebios-pssi',
+        index: '07',
+        status: 'completed',
+        period: 'Oct. 2026',
+        title: 'SAÉ 5.Cyber.03 — Analyse de risques EBIOS RM & PSSI',
+        context:
+          "Cas d'AeroFret, PME de fret répartie sur deux sites et victime d'une tentative de rançongiciel : analyser ses risques, puis écrire la politique de sécurité de son système d'information.",
+        desc: "Analyse de risques selon la méthode EBIOS Risk Manager de l'ANSSI, puis rédaction d'une PSSI : objectifs de sécurité, règles organisationnelles, mesures techniques et plan de réponse aux incidents.",
+        tags: ['EBIOS RM', 'PSSI', 'Gouvernance', 'Analyse de risques'],
+        skills: [
+          'Méthode EBIOS Risk Manager (ANSSI)',
+          "Rédaction d'une PSSI",
+          'Objectifs de sécurité, RTO / RPO',
+          'Segmentation réseau & pare-feu nouvelle génération',
+          'Stratégie de sauvegarde 3-2-1-1-0',
+          'Plan de réponse aux incidents',
+          "Continuité et reprise d'activité (PCA / PRA)",
+          'Conformité RGPD',
+        ],
+        outcome:
+          "Cinq risques prioritaires traités : rançongiciel par hameçonnage, intrusion par un service exposé, prise de contrôle de l'AD, exfiltration de données et fraude au virement. Les mesures proposées ramènent le risque moyen de 8,8 à 3,7 sur 16, sans risque critique résiduel, avec une feuille de route sur douze mois.",
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          "Passer de la technique à la gouvernance m'a appris à justifier chaque mesure par un risque : c'est ce qui rend une recommandation recevable par une direction.",
+      },
+      {
+        id: 'hifiberry',
+        index: '08',
         status: 'ongoing',
         period: '2026 – en cours',
         title: 'Streamer audio Hi-Fi sur Raspberry Pi (HiFiBerry)',
         context:
-          "Projet personnel : transformer un Raspberry Pi en lecteur audio réseau de qualité audiophile à l'aide d'une carte DAC HiFiBerry.",
-        desc: "Montage matériel et configuration logicielle d'un streamer haute-fidélité : carte DAC I²S HiFiBerry, OS dédié et diffusion audio en réseau.",
+          "Projet personnel : transformer un Raspberry Pi en lecteur audio réseau de qualité audiophile à l'aide d'une carte DAC HiFiBerry.",
+        desc: "Montage matériel et configuration logicielle d'un streamer haute-fidélité : carte DAC I²S HiFiBerry, OS dédié et diffusion audio en réseau.",
         tags: ['Raspberry Pi', 'Audio', 'Linux', 'DIY'],
         skills: [
           'Raspberry Pi',
@@ -179,17 +349,46 @@ export const cv: Record<Lang, CvContent> = {
         ],
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         outcome:
-          "Prototype fonctionnel qui lit en continu depuis le réseau ; travail en cours sur la qualité de restitution et l'intégration dans un système multi-pièces.",
+          "Prototype fonctionnel qui lit en continu depuis le réseau ; travail en cours sur la qualité de restitution et l'intégration dans un système multi-pièces.",
         // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
         reflection:
-          "Un projet qui relie mes deux terrains favoris, le réseau et le bricolage matériel : voir un petit Raspberry Pi devenir une vraie source audio est très gratifiant.",
+          "Un projet qui relie mes deux terrains favoris, le réseau et le bricolage matériel : voir un petit Raspberry Pi devenir une vraie source audio est très gratifiant.",
+      },
+      {
+        // Source : RT1/sae_203 (presentation de l'equipe, depots front et back,
+        // script de notification). Mathis y etait CHEF DE PROJET ; les depots
+        // "essai" de son dossier contiennent le front React/TS et l'API.
+        // A VALIDER par Mathis : sa part exacte dans le code (front, API, script).
+        id: 'sae203-commandes',
+        index: '09',
+        status: 'completed',
+        period: 'Avril – Juin 2025',
+        title: 'SAÉ 2.03 — Application web de suivi des commandes et du SAV',
+        context:
+          "Projet de BUT1 en équipe de quatre, dont j'étais chef de projet : remplacer le fichier Excel avec lequel un service informatique suivait ses commandes et son SAV.",
+        desc: "Une application web qui centralise les commandes, les fournisseurs et le SAV, et prévient automatiquement le demandeur par e-mail quand le statut de sa commande change.",
+        tags: ['Développement web', 'React', 'Python', 'MySQL', 'Gestion de projet'],
+        skills: [
+          'Gestion de projet : besoin client, planning, jalons',
+          'Interface React + TypeScript (Vite, Tailwind)',
+          'API REST FastAPI & SQLAlchemy',
+          'Base de données MySQL',
+          'Notifications e-mail en Python (SMTP)',
+          "Coordination d'une équipe de quatre",
+        ],
+        outcome:
+          "Une interface web de suivi, une API REST pour les commandes et les fournisseurs, une base MySQL, et un script qui envoie un e-mail à chaque changement de statut d'une commande.",
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          "Mon premier rôle de chef de projet : découper le besoin du client en tâches et faire avancer quatre personnes au même rythme m'a appris autant que le code.",
       },
       {
         // Carte COMPACTE, volontairement : cv.ts ne contient rien de plus sur ce
         // projet que son titre, sa description et ses etiquettes. Inventer un
         // bilan serait exactement ce que ce fichier interdit. Les champs
         // optionnels sont faits pour ca — la galerie s'adapte.
-        index: '04',
+        id: 'sae102-iot',
+        index: '10',
         title: 'SAÉ 1.02 — Système de mesure Température/Hygrométrie avec Raspberry Pi',
         desc: "Système de supervision de la température et de l'humidité d'une salle serveur",
         tags: ['IoT', 'Raspberry Pi', 'Capteurs'],
@@ -197,6 +396,7 @@ export const cv: Record<Lang, CvContent> = {
     ],
     experiences: [
       {
+        id: 'xp-stage',
         title: 'Assistance technique & projets informatiques',
         org: "Région Réunion – Direction de l'Éducation et de la Vie Lycéenne (E-éducation secteur sud et est)",
         type: 'Stage en milieu professionnel',
@@ -208,6 +408,7 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
+        id: 'xp-multisite',
         title: "Conception & déploiement d'une infrastructure réseau multisite sécurisée",
         org: 'IUT de La Réunion, BUT RT2',
         type: 'Projet académique',
@@ -231,56 +432,15 @@ export const cv: Record<Lang, CvContent> = {
         period: '2021 – 2024',
       },
     ],
-    skills: {
-      'Administration réseau & systèmes': [
-        'VLAN',
-        'DHCP',
-        'DNS',
-        'Routage',
-        'Active Directory',
-        'GPO',
-        'ACL',
-        'Windows Server',
-      ],
-      Sécurité: [
-        'Pare-feu',
-        'pfSense',
-        'Pentesting',
-        'Tests de sécurité',
-        'DMZ',
-        'Wireshark',
-        'Nmap',
-        'Certificats SSL',
-        'VPN',
-      ],
-      'Infrastructure & Web': [
-        'VMware',
-        'Docker',
-        'Linux',
-        'Proxy Squid',
-        'Apache',
-        'NGINX',
-        'MySQL',
-        'RDP',
-      ],
-      Programmation: [
-        'Python',
-        'C/C++',
-        'JavaScript/TypeScript',
-        'React',
-        'Node.js',
-        'Développement Web',
-      ],
-      'Outils & certification': ['GLPI', 'Asterisk (ToIP)', 'MOOC ANSSI – SecNumAcadémie'],
-    },
-    softSkills: ["Travail d'équipe", 'Communication', 'Gestion de projet', 'Autonomie', 'Rigueur'],
     activities: [
       {
+        id: 'act-24h',
         title: "Les 24h de l'innovation, La Réunion",
         period: '2021 & 2022',
         desc: 'Travail en équipe sur des projets innovants – gestion du temps et prise de parole en public',
       },
       {
+        id: 'act-concours',
         title: 'Concours académique de technologie, La Réunion – 3e place',
         period: '2023',
         desc: "Capacité à fédérer une équipe – expérience en gestion de groupe et en travail d'équipe",
@@ -303,6 +463,7 @@ export const cv: Record<Lang, CvContent> = {
     // Meme ordre qu'en FR : reseau et securite d'abord.
     projects: [
       {
+        id: 'stage-region',
         index: '01',
         status: 'completed',
         period: 'April – June 2026',
@@ -327,9 +488,89 @@ export const cv: Record<Lang, CvContent> = {
           'This internship confirmed my interest in networking: going from command-line configuration to physically patching the racks gave me a concrete sense of what administering a large-scale estate really involves.',
       },
       {
+        // Sources : voir la version FR.
+        id: 'double-parefeu',
+        index: '02',
+        status: 'ongoing',
+        period: 'Dec. 2026 – ongoing',
+        title: 'Two-tier Firewall Security Architecture (Stormshield + Fortigate)',
+        context:
+          'Lab project for the R5.Cyber.09 module (Secure Architectures), run as a team on real hardware: a Fortigate 60F at the edge, a Stormshield SN310 as the internal firewall and a core switch.',
+        desc: 'Designed and deployed an architecture segmented into zones (DMZ, web servers, infrastructure, relay, users), connected through 802.1Q VLANs and filtered by two firewalls from different vendors.',
+        tags: ['Firewalling', 'Stormshield', 'Fortigate', 'VLAN', 'IPsec VPN'],
+        skills: [
+          'Stormshield SNS firewall: interfaces, filtering, restricted administration',
+          'Fortigate 60F firewall',
+          '802.1Q VLANs & trunks on the core switch',
+          'IP addressing plan & flow matrix',
+          'HAProxy load balancing (Apache HTTP/HTTPS)',
+          'Site-to-site IPsec VPN',
+          'LDAP directory for administrator accounts',
+          'NTP synchronisation & logging',
+        ],
+        outcome:
+          'Six zones running behind the two firewalls, administration restricted to the users zone, Apache web servers over HTTP and HTTPS behind an HAProxy load balancer that correctly alternates between both servers. IPsec VPN tunnel set up with another team and validated through the logs; configurations backed up after every session.',
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          "Every failure taught me something: simply moving a cable from one port to another triggered the Stormshield's anti-spoofing protection. Logging everything in a journal let me diagnose quickly and pick up where we left off from one session to the next.",
+      },
+      {
+        id: 'soc',
+        index: '03',
+        status: 'completed',
+        period: 'Sept. – Nov. 2026',
+        title: 'Security Monitoring & Tier-1 SOC (Wazuh + Suricata)',
+        context:
+          'R5.Cyber.11 module (Security Monitoring), in a team of three: a reproducible cyber-monitoring pipeline across four virtual machines.',
+        desc: 'Collected Linux, Windows and firewall logs in the Wazuh SIEM, added network detection with the Suricata IDS on OPNsense, then handled alerts as a tier-1 SOC analyst.',
+        tags: ['SOC', 'SIEM', 'Wazuh', 'Suricata', 'OPNsense'],
+        skills: [
+          'Wazuh SIEM: Linux & Windows agents, syslog ingestion',
+          'Suricata IDS on the OPNsense firewall',
+          'Wazuh decoders & detection rules',
+          'Positive and negative testing (wazuh-logtest)',
+          'SOC dashboard (Wazuh Dashboard)',
+          'GLPI ticketing & incident handling workflow',
+          'NTP synchronisation (chrony)',
+          'Python & PowerShell scripting',
+        ],
+        outcome:
+          'Four sources collected end to end. One Suricata decoder and five detection rules, each validated by a positive and a negative test; severity-based tuning brings critical IDS alerts down from 53 to 7 over a day. Six real alerts handled as GLPI tickets, including two false positives identified, with tuning proposed to prevent them.',
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          'Handling real alerts taught me that a SOC is not judged by its alert count: recognising a false positive and cutting the noise matters as much as detection.',
+      },
+      {
+        id: 'sae401-ad',
+        index: '04',
+        status: 'completed',
+        period: 'March 2026',
+        title: 'SAÉ 4.Cyber.01 — Secure Active Directory (Windows Server & Samba 4)',
+        context:
+          'Second-year project "Securing an information system": centralising and securing an organisation\'s identities, on Windows Server in a team of three, then on Linux with Samba 4.',
+        desc: 'Set up a complete Active Directory domain (directory, DNS, DHCP, per-department groups, hardened group policies), then the same service on Linux with a Samba 4 domain controller.',
+        tags: ['Active Directory', 'Windows Server', 'GPO', 'Samba 4', 'Kerberos'],
+        skills: [
+          'Windows Server: AD DS, AD-integrated DNS, DHCP',
+          'Organisational units, security groups & shares (least privilege)',
+          'Password GPOs following ANSSI recommendations',
+          'Second domain controller (service continuity)',
+          'Joining Windows 10 clients to the domain',
+          'Samba 4 as a domain controller (Linux)',
+          'Kerberos / NTLMv2 authentication, LDAP directory',
+          'Routing & NAT on Linux',
+        ],
+        outcome:
+          'Working domain with Windows 10 clients joined, five business departments separated by organisational units, dedicated groups and shares, and a second domain controller. On Linux: a Samba 4 controller with DNS and DHCP, Kerberos and NTLMv2 authentication verified, client machine joined to the domain.',
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          "Building the same directory on Windows and then on Linux showed me what sits behind Active Directory's wizards: DNS, Kerberos and LDAP.",
+      },
+      {
         // Voir la version FR : registre methodologie / recommandations, jamais
         // le pas-a-pas d'exploitation.
-        index: '02',
+        id: 'pentest',
+        index: '05',
         status: 'completed',
         period: 'Nov. 2025 – Jan. 2026',
         title: 'Technical Audit & Penetration Test (cybersecurity project)',
@@ -353,7 +594,61 @@ export const cv: Record<Lang, CvContent> = {
           "Taking the attacker's point of view changed how I see defence: understanding exactly where an infrastructure gives way made me want to move toward hardening and securing networks rather than pure offensive work.",
       },
       {
-        index: '03',
+        id: 'siem-audit',
+        index: '06',
+        status: 'completed',
+        period: 'Oct. – Dec. 2026',
+        title: 'SIEM, Detection as Code & Security Audit',
+        context:
+          "R5.Cyber.10 module, in a lab built on a fictional scientific base's infrastructure (four virtual machines), in two stages: detect, then audit.",
+        desc: 'Detection side: Sigma rules converted into Loki queries and Grafana alerts sent to Discord. Audit side: compliance, vulnerability and Active Directory checks, followed by hardening of the machines.',
+        tags: ['SIEM', 'Sigma', 'Audit', 'Hardening', 'CIS'],
+        skills: [
+          'Active Directory ↔ Nextcloud SSO (LDAP)',
+          'Sigma rules → LogQL (Loki / Grafana)',
+          'Alerting as code & Discord notifications',
+          'CIS compliance audit (OpenSCAP) & Lynis',
+          'Linux hardening',
+          'Docker image vulnerability scanning (Syft / Grype)',
+          'Active Directory audit (PingCastle) & remediation',
+          'Git for versioning detections',
+          'Audit report assisted by a local AI model (Ollama)',
+        ],
+        outcome:
+          'Hardened a Linux server: Lynis index from 60 to 82, CIS level 1 compliance from 66% to 82.4%, with no regression. Audited then fixed the directory: privileged-account risk brought down from 50 to 10 (PingCastle). Detections versioned in Git, with the Sigma rule as the single source of the alerts. Consolidated audit report comparing my manual analysis with that of a local AI model.',
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          'Measuring before and after every change reshaped how I harden a system: a score that climbs with no regression beats a list of settings applied blindly.',
+      },
+      {
+        id: 'ebios-pssi',
+        index: '07',
+        status: 'completed',
+        period: 'Oct. 2026',
+        title: 'SAÉ 5.Cyber.03 — EBIOS RM Risk Analysis & Security Policy',
+        context:
+          'Case study of AeroFret, a two-site freight SME hit by a ransomware attempt: analyse its risks, then write the security policy for its information system.',
+        desc: "Risk analysis following ANSSI's EBIOS Risk Manager method, then an information security policy: security objectives, organisational rules, technical measures and an incident response plan.",
+        tags: ['EBIOS RM', 'Security Policy', 'Governance', 'Risk Analysis'],
+        skills: [
+          'EBIOS Risk Manager method (ANSSI)',
+          'Writing an information security policy',
+          'Security objectives, RTO / RPO',
+          'Network segmentation & next-generation firewalls',
+          '3-2-1-1-0 backup strategy',
+          'Incident response plan',
+          'Business continuity & disaster recovery (BCP / DRP)',
+          'GDPR compliance',
+        ],
+        outcome:
+          'Five priority risks addressed: phishing-borne ransomware, intrusion through an exposed service, Active Directory takeover, data exfiltration and payment fraud. The proposed measures bring the average risk down from 8.8 to 3.7 out of 16, with no critical residual risk, along with a twelve-month roadmap.',
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          'Moving from technical work to governance taught me to justify every measure by a risk: that is what makes a recommendation acceptable to management.',
+      },
+      {
+        id: 'hifiberry',
+        index: '08',
         status: 'ongoing',
         period: '2026 – ongoing',
         title: 'Hi-Fi audio streamer on Raspberry Pi (HiFiBerry)',
@@ -377,8 +672,33 @@ export const cv: Record<Lang, CvContent> = {
           'A project that ties together my two favourite playgrounds, networking and hands-on hardware: watching a tiny Raspberry Pi turn into a real audio source is very rewarding.',
       },
       {
+        id: 'sae203-commandes',
+        index: '09',
+        status: 'completed',
+        period: 'April – June 2025',
+        title: 'SAÉ 2.03 — Order & After-sales Tracking Web App',
+        context:
+          'First-year project in a team of four, which I led as project manager: replacing the Excel file an IT department used to track its orders and after-sales requests.',
+        desc: 'A web application that centralises orders, suppliers and after-sales requests, and automatically emails the requester whenever the status of their order changes.',
+        tags: ['Web Development', 'React', 'Python', 'MySQL', 'Project Management'],
+        skills: [
+          'Project management: client needs, schedule, milestones',
+          'React + TypeScript front end (Vite, Tailwind)',
+          'FastAPI & SQLAlchemy REST API',
+          'MySQL database',
+          'Python email notifications (SMTP)',
+          'Coordinating a team of four',
+        ],
+        outcome:
+          'A web tracking interface, a REST API for orders and suppliers, a MySQL database, and a script that sends an email whenever an order changes status.',
+        // RESSENTI — proposition a valider par Mathis, a remplacer par ses mots.
+        reflection:
+          'My first role as project manager: breaking the client\'s needs down into tasks and keeping four people moving at the same pace taught me as much as the code did.',
+      },
+      {
         // Carte compacte : voir le commentaire de la version FR.
-        index: '04',
+        id: 'sae102-iot',
+        index: '10',
         title: 'SAÉ 1.02 — Temperature/Humidity monitoring system with Raspberry Pi',
         desc: 'Monitoring system for the temperature and humidity of a server room',
         tags: ['IoT', 'Raspberry Pi', 'Sensors'],
@@ -386,6 +706,7 @@ export const cv: Record<Lang, CvContent> = {
     ],
     experiences: [
       {
+        id: 'xp-stage',
         title: 'IT Technical Support & Projects',
         org: 'Réunion Regional Council – Education & School Life Department (South & East e-education sector)',
         type: 'Professional internship',
@@ -397,6 +718,7 @@ export const cv: Record<Lang, CvContent> = {
         ],
       },
       {
+        id: 'xp-multisite',
         title: 'Design & Deployment of a Secure Multi-site Network Infrastructure',
         org: 'IUT de La Réunion, BUT RT2',
         type: 'Academic project',
@@ -420,56 +742,15 @@ export const cv: Record<Lang, CvContent> = {
         period: '2021 – 2024',
       },
     ],
-    skills: {
-      'Network & Systems Administration': [
-        'VLAN',
-        'DHCP',
-        'DNS',
-        'Routing',
-        'Active Directory',
-        'GPO',
-        'ACL',
-        'Windows Server',
-      ],
-      Security: [
-        'Firewalling',
-        'pfSense',
-        'Penetration Testing',
-        'Security Testing',
-        'DMZ',
-        'Wireshark',
-        'Nmap',
-        'SSL Certificates',
-        'VPN',
-      ],
-      'Infrastructure & Web': [
-        'VMware',
-        'Docker',
-        'Linux',
-        'Squid Proxy',
-        'Apache',
-        'NGINX',
-        'MySQL',
-        'RDP',
-      ],
-      Programming: [
-        'Python',
-        'C/C++',
-        'JavaScript/TypeScript',
-        'React',
-        'Node.js',
-        'Web Development',
-      ],
-      'Tools & Certifications': ['GLPI', 'Asterisk (VoIP)', 'ANSSI MOOC – SecNumAcadémie'],
-    },
-    softSkills: ['Teamwork', 'Communication', 'Project Management', 'Autonomy', 'Rigor'],
     activities: [
       {
+        id: 'act-24h',
         title: '24 Hours of Innovation, Réunion Island',
         period: '2021 & 2022',
         desc: 'Team collaboration on innovative projects – time management and public speaking',
       },
       {
+        id: 'act-concours',
         title: 'Regional Technology Competition, Réunion Island – 3rd place',
         period: '2023',
         desc: 'Team leadership – group management and teamwork experience',

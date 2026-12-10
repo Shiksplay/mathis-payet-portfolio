@@ -1,165 +1,162 @@
-import { Menu, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Bloom } from '@/components/flora/Bloom'
+import { LANGS } from '@/data/cv'
 import { SECTIONS } from '@/data/sections'
 import { useCv } from '@/hooks/useCv'
 import { cn } from '@/lib/cn'
+import { getLenis } from '@/motion/smoothScroll'
 import { useAppStore } from '@/store/useAppStore'
-import { LangToggle } from './LangToggle'
-import { ThemeToggle } from './ThemeToggle'
 
-const NAV_SECTIONS = SECTIONS.filter((s) => s.inNav)
-
-/** Monogramme "MP" — meme construction geometrique que le favicon. */
-function Monogram() {
+/** FR / EN en texte : la langue active est soulignee d'un trait rouge. */
+function LangSwitch() {
+  const { lang, t } = useCv()
+  const setLang = useAppStore((s) => s.setLang)
   return (
-    <svg viewBox="0 0 64 64" className="size-8" aria-hidden="true">
-      <defs>
-        <linearGradient id="nav-mp" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="var(--color-accent)" />
-          <stop offset="1" stopColor="var(--color-iris)" />
-        </linearGradient>
-      </defs>
-      <g
-        fill="none"
-        stroke="url(#nav-mp)"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M13 45V20l9.5 13L32 20v25" />
-        <path d="M41 45V20h7a8 8 0 0 1 0 16h-7" />
-      </g>
-    </svg>
+    <div role="group" aria-label={t.nav.langLabel} className="flex items-center gap-1">
+      {LANGS.map((code, i) => (
+        <span key={code} className="flex items-center gap-1">
+          {i > 0 ? (
+            <span aria-hidden="true" className="text-dim/60">
+              /
+            </span>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setLang(code)}
+            aria-pressed={lang === code}
+            className={cn(
+              'relative px-1.5 py-2 text-[12px] font-bold tracking-[0.16em] uppercase transition-colors',
+              lang === code ? 'text-bone' : 'text-dim hover:text-text',
+            )}
+          >
+            {code}
+            <span
+              aria-hidden="true"
+              className={cn(
+                'absolute inset-x-1 bottom-1 h-[2px] origin-left bg-blood transition-transform duration-500',
+                lang === code ? 'scale-x-100' : 'scale-x-0',
+              )}
+            />
+          </button>
+        </span>
+      ))}
+    </div>
   )
 }
 
+/**
+ * Navigation : invisible pendant l'intro, puis transparente en haut de page
+ * et sur fond d'encre une fois qu'on a commence a defiler. Sur mobile, menu
+ * plein ecran avec les intitules en tres grand.
+ */
 export function Nav() {
-  const { lang, c, t } = useCv()
+  const { lang, t } = useCv()
   const activeSection = useAppStore((s) => s.activeSection)
+  const introDone = useAppStore((s) => s.introDone)
+  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const panelRef = useRef<HTMLDivElement>(null)
+  const links = SECTIONS.filter((s) => s.inNav)
 
-  // Fermeture du menu mobile : Echap, ou clic hors du panneau.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   useEffect(() => {
     if (!open) return
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
-    }
-    const onPointerDown = (e: PointerEvent) => {
-      if (panelRef.current && !panelRef.current.contains(e.target as Node)) setOpen(false)
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('pointerdown', onPointerDown)
+    const lenis = getLenis()
+    lenis?.stop()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
     return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('pointerdown', onPointerDown)
+      lenis?.start()
+      window.removeEventListener('keydown', onKey)
     }
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-80">
-      {/* VOILE DE LISIBILITE : la nav est fixe, donc le contenu defile dessous.
-          Sans fond, le texte des sections passait derriere les liens et les
-          rendait illisibles. Un voile floute + un degrade de sortie evitent la
-          collision sans enfermer la nav dans une barre opaque. */}
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-abyss/70 backdrop-blur-lg"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-full h-12 bg-gradient-to-b from-abyss/70 to-transparent"
-        />
-
-        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 sm:px-8">
-        {/* Retour en haut de page */}
-        <a
-          href="#hero"
-          className="flex items-center gap-3 rounded-full transition-opacity hover:opacity-80"
-          aria-label={c.name}
-        >
-          <Monogram />
-          <span className="hidden font-mono text-[11px] tracking-[0.2em] text-muted uppercase sm:inline">
-            {c.name}
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-[opacity,background-color,border-color] duration-700',
+        introDone ? 'opacity-100' : 'pointer-events-none opacity-0',
+        scrolled && !open ? 'border-b border-line/70 bg-night/85 backdrop-blur-md' : 'border-b border-transparent',
+      )}
+    >
+      <nav aria-label="Navigation" className="mx-auto flex max-w-[96rem] items-center justify-between gap-6 px-5 py-3 sm:px-10">
+        <a href="#hero" aria-label={t.nav.home} className="group flex items-center gap-2" onClick={() => setOpen(false)}>
+          <Bloom kind="peony" eager className="size-10 object-contain transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:rotate-45" />
+          <span className="font-display text-2xl text-text">
+            Mathis<span className="text-blood">.</span>
           </span>
         </a>
 
-        <div className="flex items-center gap-2">
-          {/* Navigation desktop */}
-          <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
-            <ul className="hidden items-center gap-7 text-sm md:flex">
-              {NAV_SECTIONS.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    className="nav-link"
-                    data-active={activeSection === section.id}
-                    aria-current={activeSection === section.id ? 'true' : undefined}
-                  >
-                    {section.label[lang]}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <ul className="hidden items-center gap-7 lg:flex">
+          {links.map((link) => {
+            const active = activeSection === link.id
+            return (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  aria-current={active ? 'true' : undefined}
+                  className={cn(
+                    'relative py-2 text-[12px] font-bold tracking-[0.16em] uppercase transition-colors',
+                    active ? 'text-bone' : 'text-dim hover:text-text',
+                  )}
+                >
+                  {link.label[lang]}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'absolute inset-x-0 -bottom-0.5 h-[2px] origin-left bg-blood transition-transform duration-500',
+                      active ? 'scale-x-100' : 'scale-x-0',
+                    )}
+                  />
+                </a>
+              </li>
+            )
+          })}
+        </ul>
 
-          {/* Bascules : theme puis langue. Meme pastille, meme hauteur — elles
-              forment une paire et non deux controles disparates. */}
-          <ThemeToggle className="ml-2" />
-          <LangToggle />
-
-          {/* Bouton menu mobile */}
+        <div className="flex items-center gap-4">
+          <LangSwitch />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls="mobile-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.menu}
-            className="flex size-9 items-center justify-center rounded-full border border-hairline text-ink transition-colors hover:border-accent/50 hover:text-accent md:hidden"
+            className="flex h-10 w-9 flex-col items-end justify-center gap-[7px] lg:hidden"
           >
-            {open ? (
-              <X className="size-4" aria-hidden="true" />
-            ) : (
-              <Menu className="size-4" aria-hidden="true" />
-            )}
+            <span className={cn('block h-[2px] bg-text transition-all duration-500', open ? 'w-7 translate-y-[4.5px] rotate-45' : 'w-7')} />
+            <span className={cn('block h-[2px] bg-blood transition-all duration-500', open ? 'w-7 -translate-y-[4.5px] -rotate-45' : 'w-4')} />
           </button>
-          </div>
         </div>
-      </div>
+      </nav>
 
-      {/* Panneau mobile — retire du DOM quand ferme, pour ne pas piéger le focus. */}
-      {open ? (
-        <div ref={panelRef} className="px-6 pb-4 md:hidden">
-          <nav
-            id="mobile-nav"
-            aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}
-            className="glass-panel overflow-hidden p-2"
-          >
-            <ul className="flex flex-col">
-              {NAV_SECTIONS.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    onClick={() => setOpen(false)}
-                    aria-current={activeSection === section.id ? 'true' : undefined}
-                    className={cn(
-                      'block rounded-xl px-4 py-3 text-sm transition-colors',
-                      activeSection === section.id
-                        ? 'bg-accent/10 text-accent'
-                        : 'text-muted hover:bg-ink/5 hover:text-ink',
-                    )}
-                  >
-                    {section.label[lang]}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      ) : null}
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="fixed inset-x-0 top-[4rem] bottom-0 overflow-y-auto bg-night lg:hidden"
+        data-lenis-prevent
+      >
+        <Bloom kind="amaryllis" variant={0} className="pointer-events-none absolute -right-20 -bottom-16 w-80 opacity-50" />
+        <ul className="relative px-5 py-8">
+          {links.map((link, i) => (
+            <li key={link.id} className="border-b border-line">
+              <a
+                href={`#${link.id}`}
+                onClick={() => setOpen(false)}
+                className="flex items-baseline gap-4 py-4 font-display text-4xl text-text transition-colors hover:text-scarlet"
+              >
+                <span className="label text-scarlet">{String(i + 1).padStart(2, '0')}</span>
+                {link.label[lang]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   )
 }

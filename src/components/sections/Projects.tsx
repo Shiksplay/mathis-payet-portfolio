@@ -1,202 +1,145 @@
+import { Bloom } from '@/components/flora/Bloom'
 import type { Project } from '@/data/cv'
-import type { UiStrings } from '@/data/ui'
-import { Reveal } from '@/components/ui/Reveal'
-import { SectionShell } from '@/components/ui/SectionShell'
-import { TiltCard } from '@/components/ui/TiltCard'
 import { useCv } from '@/hooks/useCv'
+import type { UiStrings } from '@/data/ui'
 import { cn } from '@/lib/cn'
 
-/**
- * Badge d'etat. N'apparait que pour un projet en cours : un badge « termine »
- * sur trois cartes sur quatre serait du bruit, pas de l'information.
- *
- * L'etat n'est JAMAIS porte par la seule couleur — le libelle est ecrit.
- */
-function OngoingBadge({ label }: { label: string }) {
-  return (
-    <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/35 bg-accent/[0.07] px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-accent uppercase">
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-      {label}
-    </span>
-  )
-}
+const CARD_FLOWERS = ['peony', 'hibiscus', 'amaryllis'] as const
 
-/** Intitule d'un bloc deplie (Competences / Bilan / Ressenti). */
-function BlockLabel({ children }: { children: string }) {
-  return (
-    <h4 className="label-mono flex items-center gap-3">
-      <span aria-hidden="true" className="h-px w-6 bg-accent/50" />
-      {children}
-    </h4>
-  )
-}
-
-/**
- * UNE ENTREE DE LA GALERIE
- *
- * Deux formats dans une seule carte, selon ce que `cv.ts` contient :
- *
- *  - CARTE DETAILLEE — le projet porte contexte, competences, bilan et
- *    ressenti. Mise en page editoriale en deux colonnes sur grand ecran :
- *    a gauche l'identite du projet (quoi, quand, avec quelles technos), a
- *    droite la preuve (ce qui a ete mis en oeuvre, ce que ca a donne, ce que
- *    Mathis en retient). C'est la lecture d'un recruteur : il situe, puis il
- *    verifie.
- *  - CARTE COMPACTE — le projet n'a que titre, description et etiquettes. Elle
- *    n'essaie pas de faire semblant d'etre detaillee : elle est plus courte,
- *    et le rythme de la galerie s'en trouve plutot renforce.
- */
-function ProjectCard({ project, t }: { project: Project; t: UiStrings }) {
-  const detailed = project.context !== undefined || project.outcome !== undefined
+function ProjectCard({ project, labels, i }: { project: Project; labels: UiStrings['projects']; i: number }) {
+  const detailed = Boolean(project.skills?.length || project.outcome || project.reflection)
 
   return (
-    <TiltCard
-      // Inclinaison tres faible : sur une carte pleine largeur, le meme angle
-      // que sur une vignette donnerait un basculement de plusieurs dizaines de
-      // pixels sur les bords, et le texte deviendrait penible a lire.
-      maxTilt={2}
+    <article
       className={cn(
-        'group/card flex w-full flex-col',
-        detailed ? 'p-7 sm:p-10 lg:p-12' : 'p-7 sm:p-9',
+        'card relative overflow-hidden p-6 sm:p-10 hs:shrink-0 hs:p-8',
+        detailed ? 'hs:w-[min(76vw,64rem)]' : 'hs:w-[min(52vw,40rem)]',
       )}
     >
-      {/* ---------- En-tete : numero en filigrane + etat ---------- */}
-      <div className="flex items-start justify-between gap-6">
-        <span
-          aria-hidden="true"
-          className="font-display text-6xl leading-none font-semibold text-ink/[0.07] transition-colors duration-500 group-hover/card:text-accent/25 sm:text-7xl"
-        >
-          {project.index}
-        </span>
-        {project.status === 'ongoing' ? <OngoingBadge label={t.projects.ongoing} /> : null}
-      </div>
+      <Bloom
+        kind={CARD_FLOWERS[i % 3] ?? 'peony'}
+        variant={i}
+        className="absolute -right-14 -bottom-16 w-64 opacity-30"
+      />
 
-      <div className={cn('mt-8', detailed && 'lg:grid lg:grid-cols-12 lg:gap-x-14')}>
-        {/* ---------- Colonne 1 : de quoi il s'agit ---------- */}
-        <div className={cn(detailed && 'lg:col-span-5')}>
-          {project.period ? <p className="label-mono">{project.period}</p> : null}
-
-          <h3 className="mt-3 font-display text-xl leading-tight font-semibold text-ink sm:text-2xl lg:text-[1.75rem]">
+      <div className={cn('relative grid gap-10', detailed && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]')}>
+        <div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="font-display text-4xl leading-none text-blood">{project.index}</span>
+            {project.period ? <p className="label">{project.period}</p> : null}
+            {project.status === 'ongoing' ? (
+              <p className="label flex items-center gap-2 text-scarlet"><span aria-hidden="true" className="size-1.5 rotate-45 bg-scarlet" />{labels.ongoing}</p>
+            ) : null}
+          </div>
+          <h3 className="mt-6 font-display text-[clamp(1.6rem,2.3vw,2.3rem)] leading-[1.12] text-text">
             {project.title}
           </h3>
-
-          {project.context ? (
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{project.context}</p>
-          ) : null}
-
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink/85 sm:text-base">
-            {project.desc}
-          </p>
-
-          <ul className="mt-7 flex flex-wrap gap-2">
+          {project.context ? <p className="mt-4 text-sm leading-relaxed text-dim">{project.context}</p> : null}
+          <p className="mt-4 text-[15px] leading-relaxed text-text/90">{project.desc}</p>
+          <ul className="dotlist label mt-6 text-text/80">
             {project.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border border-hairline/80 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-muted uppercase transition-colors duration-500 group-hover/card:border-accent/35 group-hover/card:text-ink"
-              >
+              <li key={tag}>
                 {tag}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* ---------- Colonne 2 : la preuve ---------- */}
         {detailed ? (
-          <div className="mt-12 space-y-9 lg:col-span-7 lg:mt-0">
-            {project.skills ? (
+          <div className="space-y-5 lg:border-l lg:border-line lg:pl-10">
+            {project.skills?.length ? (
               <div>
-                <BlockLabel>{t.projects.skills}</BlockLabel>
-                {/* `.skill-node` : meme pastille que la section Competences.
-                    Elle porte une puce et une bordure, donc elle reste lisible
-                    sans distinguer les couleurs. */}
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <h4 className="label text-scarlet">{labels.skills}</h4>
+                <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-[13px] leading-snug text-text/90 sm:grid-cols-2">
                   {project.skills.map((skill) => (
-                    <li key={skill} className="skill-node">
+                    <li key={skill} className="flex gap-2.5">
+                      <span aria-hidden="true" className="mt-[0.5em] size-1 shrink-0 rotate-45 bg-blood" />
                       {skill}
                     </li>
                   ))}
                 </ul>
               </div>
             ) : null}
-
             {project.outcome ? (
               <div>
-                <BlockLabel>{t.projects.outcome}</BlockLabel>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted">{project.outcome}</p>
+                <h4 className="label text-scarlet">{labels.outcome}</h4>
+                <p className="mt-3 text-sm leading-relaxed text-text/90">{project.outcome}</p>
               </div>
             ) : null}
-
             {project.reflection ? (
-              <div>
-                <BlockLabel>{t.projects.reflection}</BlockLabel>
-                {/* Le ressenti est a la premiere personne : le filet d'accent
-                    et l'italique le detachent du compte rendu factuel. */}
-                <p className="mt-4 border-l-2 border-accent/40 pl-5 text-[15px] leading-relaxed text-ink/80 italic">
-                  {project.reflection}
-                </p>
-              </div>
+              <blockquote className="border-l-2 border-blood pl-4">
+                <h4 className="label text-scarlet">{labels.reflection}</h4>
+                <p className="mt-2 font-serif text-[16px] leading-snug font-bold text-text">{project.reflection}</p>
+              </blockquote>
             ) : null}
           </div>
         ) : null}
       </div>
-    </TiltCard>
+    </article>
   )
 }
 
 /**
- * LA GALERIE DE PROJETS
- * =====================
+ * Galerie de projets.
  *
- * POURQUOI CETTE SECTION NE RESSEMBLE A AUCUNE AUTRE
- * --------------------------------------------------
- * Le CV dit QUOI ; le portfolio doit montrer COMMENT et en apporter la preuve.
- * Cette section est l'endroit ou cette promesse se tient, elle doit donc se
- * lire comme une piece a part et non comme un paragraphe de plus. Trois
- * leviers, tous bases sur des tokens existants :
- *
- *   1. un APLAT pleine largeur (`surface` sur SectionShell) : la galerie cesse
- *      de flotter au-dessus de la scene 3D, on y entre ;
- *   2. des cartes PLEINE LARGEUR empilees, au lieu de la bande a trois
- *      vignettes — c'est ce qui permet de deplier la preuve ;
- *   3. une mise en page interne en deux colonnes, qui rompt avec la colonne de
- *      lecture unique du reste de la page.
- *
- * CE QUI A DISPARU AU PASSAGE : la bande a defilement horizontal, sa region
- * focusable et son mode d'emploi au clavier. Ils existaient uniquement pour
- * qu'un utilisateur au clavier puisse atteindre les cartes 2 et 3 d'un
- * carrousel. Sans carrousel, le probleme n'existe plus : tout est dans le flux
- * du document, donc atteignable par defilement normal. Supprimer un contournement
- * d'accessibilite en supprimant sa cause vaut mieux que le maintenir.
- *
- * Le contenu vient integralement de `src/data/cv.ts`.
+ * Grand ecran : la section s'epingle et la piste de cartes defile a
+ * l'HORIZONTALE pendant qu'on scrolle verticalement (`data-hscroll`).
+ * Mobile, ecran bas ou animations reduites : simple pile verticale.
  */
 export function Projects() {
   const { c, t } = useCv()
 
   return (
-    <SectionShell
-      id="projets"
-      index="03"
-      title={t.headings.projects}
-      kicker={t.headings.projectsKicker}
-      wide
-      surface
-    >
-      <div className="mx-auto flex max-w-[82rem] flex-col gap-8 sm:gap-10">
-        {c.projects.map((project, i) => (
-          <Reveal
-            key={project.title}
-            // Cascade courte et plafonnee : au-dela de trois crans, les
-            // dernieres cartes arrivent apres le regard du visiteur.
-            delay={Math.min(i, 3) * 0.08}
-            duration={0.4}
-            y={20}
-            className="flex"
-          >
-            <ProjectCard project={project} t={t} />
-          </Reveal>
-        ))}
+    <section id="projets" aria-labelledby="projets-title" data-transition="ink" className="relative">
+      <div data-hscroll data-tr-target className="relative py-24 sm:py-32 hs:flex hs:h-svh hs:flex-col hs:justify-center hs:overflow-hidden hs:py-0">
+        <Bloom
+          kind="peony"
+          variant={2}
+          className="pointer-events-none absolute top-[6%] -right-[10%] w-[min(40vw,30rem)] opacity-25"
+        />
+
+        <div className="relative mx-auto w-full max-w-[96rem] px-5 sm:px-10">
+          <div className="flex items-end justify-between gap-6 border-b border-line pb-6 hs:pb-4">
+            <div>
+              <p className="label flex items-center gap-4 text-scarlet">
+                <span>03</span>
+                <span aria-hidden="true" className="h-px w-10 bg-blood" />
+                <span className="text-dim max-sm:hidden">{t.headings.projectsKicker}</span>
+              </p>
+              <h2
+                id="projets-title"
+                data-reveal
+                className="mt-5 font-display text-[clamp(3rem,9.5vw,9rem)] leading-[0.95] tracking-[-0.02em] text-text hs:mt-2 hs:text-[clamp(2.8rem,5vw,4.8rem)]"
+              >
+                <span className="reveal-mask">
+                  <span>
+                    {t.headings.projects}
+                    <span className="text-blood">.</span>
+                  </span>
+                </span>
+              </h2>
+            </div>
+            <span aria-hidden="true" className="kanji text-lg text-bone/55 sm:text-2xl">
+              作
+            </span>
+          </div>
+        </div>
+
+        <div
+          data-hscroll-track
+          className="relative mt-12 flex flex-col gap-6 px-5 sm:px-10 hs:mt-6 hs:w-max hs:flex-row hs:items-stretch hs:gap-8 hs:pr-[12vw] hs:pl-[max(2.5rem,calc((100vw-96rem)/2+2.5rem))]"
+        >
+          {c.projects.map((project, i) => (
+            <ProjectCard key={project.title} project={project} labels={t.projects} i={i} />
+          ))}
+        </div>
+
+        <div aria-hidden="true" className="mx-auto mt-6 hidden w-full max-w-[96rem] px-10 hs:block">
+          <div className="h-px bg-line">
+            <div data-hscroll-bar className="h-full origin-left bg-blood" />
+          </div>
+        </div>
       </div>
-    </SectionShell>
+    </section>
   )
 }

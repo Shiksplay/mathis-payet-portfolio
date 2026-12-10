@@ -1,72 +1,72 @@
 @import 'tailwindcss';
 
+/* Mode "galerie horizontale" des projets : assez large ET assez haut pour
+   qu'une carte tienne dans l'ecran, et animations autorisees. Doit rester
+   identique a la requete de `useScrollFx` (HSCROLL_QUERY). */
+@custom-variant hs (@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference));
+
 /* ==========================================================================
-   DESIGN TOKENS — Tailwind v4 (CSS-first, pas de tailwind.config.js)
-   Chaque token declare ici genere automatiquement les utilitaires associes :
-   --color-accent  ->  text-accent / bg-accent / border-accent / bg-accent/10
-   --font-display  ->  font-display
-   --animate-x     ->  animate-x
+   JARDIN GOTHIQUE — design tokens (Tailwind v4, CSS-first)
+
+   Palette : le ROUGE et le NOIR portent tout. L'ivoire (`bone`) n'est qu'un
+   ornement. Le texte courant est un rose tres pale (contraste AAA).
+     text    #ecd3d3  ~15:1   corps de texte
+     dim     #b08a8e  ~6.6:1  texte secondaire (AA)
+     scarlet #ff3047  ~5.6:1  petits textes en accent (AA)
+     blood   #d1142f  ~3.7:1  RESERVE au texte >= 24px (AA large)
+
+   Typographie : aucune police a deliés extremes ni texte en contour — tout
+   doit se lire d'un coup d'oeil, meme en tres grand.
+     display  Zen Antique        titres (mincho d'imprimerie, trait solide)
+     serif    Shippori Mincho B1 sous-titres, citations
+     sans     Zen Kaku Gothic New texte et libelles
    ========================================================================== */
 @theme {
-  /* Typographie */
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --font-display: 'Zen Antique', 'Shippori Mincho B1', 'Yu Mincho', serif;
+  --font-serif: 'Shippori Mincho B1', 'Yu Mincho', Georgia, serif;
+  --font-sans: 'Zen Kaku Gothic New', ui-sans-serif, system-ui, sans-serif;
+  --font-kanji: 'Shippori Mincho B1', 'Yu Mincho', serif;
 
-  /* Palette — fond quasi noir, un seul accent dominant a la fois */
-  --color-abyss: #05070a;
-  --color-deep: #0b1220;
-  --color-ink: #e6edf3;
-  --color-muted: #94a3b8;
-  --color-accent: #00e5ff; /* cyan electrique — accent principal */
-  --color-iris: #7c5cfc; /* violet — accent secondaire, degrades uniquement */
-  --color-hairline: #1b2534;
+  --color-night: #070304;
+  --color-shade: #110508;
+  --color-wine: #1d060b;
+  --color-line: #3a0d15;
+  --color-bordeaux: #5c0915;
+  --color-crimson: #9e0b22;
+  --color-blood: #d1142f;
+  --color-scarlet: #ff3047;
+  --color-bone: #f4ebe4;
+  --color-text: #ecd3d3;
+  --color-dim: #b08a8e;
 
-  /* Rayons */
-  --radius-panel: 1.25rem;
+  --ease-bloom: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Animations */
-  --animate-breathe: breathe 6s ease-in-out infinite;
-  --animate-caret: caret 1.05s steps(1) infinite;
-  --animate-drift: drift 18s linear infinite;
-  --animate-marquee: marquee 38s linear infinite;
+  --animate-petal: petal-fall var(--petal-duration, 14s) linear infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
 
-  @keyframes marquee {
-    from {
-      transform: translate3d(0, 0, 0);
+  @keyframes petal-fall {
+    0% {
+      transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+      opacity: 0;
     }
-    /* -50 % : la piste contient deux copies de la liste, donc a mi-course elle
-       se retrouve exactement dans son etat de depart. Boucle invisible. */
-    to {
-      transform: translate3d(-50%, 0, 0);
+    8% {
+      opacity: var(--petal-opacity, 0.8);
     }
-  }
-
-  @keyframes breathe {
-    0%,
     100% {
-      opacity: 0.55;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-  @keyframes caret {
-    0%,
-    49% {
-      opacity: 1;
-    }
-    50%,
-    100% {
+      transform: translate3d(var(--petal-drift, -20vw), 110vh, 0) rotate(540deg) rotateX(720deg);
       opacity: 0;
     }
   }
-  @keyframes drift {
-    from {
-      background-position: 0 0;
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
     }
-    to {
-      background-position: 64px 64px;
+    50% {
+      opacity: 1;
+      transform: scale(1.12);
     }
   }
 }
@@ -76,95 +76,70 @@
    ========================================================================== */
 @layer base {
   html {
-    scroll-behavior: smooth;
-    /* Les sections sont ancrees sous la nav fixe */
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-night);
+  }
+
+  /* Lenis prend la main sur le defilement : le smooth natif doit etre coupe. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
   }
 
   body {
-    background-color: var(--color-abyss);
-    /* Degrade fixe : sert aussi de fallback visuel quand le canvas 3D est
-       absent (WebGL indisponible ou prefers-reduced-motion). */
-    background-image:
-      radial-gradient(
-        120% 90% at 50% -10%,
-        color-mix(in oklab, var(--color-deep) 100%, transparent) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        70% 60% at 85% 15%,
-        color-mix(in oklab, var(--color-iris) 12%, transparent) 0%,
-        transparent 70%
-      ),
-      radial-gradient(
-        70% 60% at 10% 80%,
-        color-mix(in oklab, var(--color-accent) 8%, transparent) 0%,
-        transparent 70%
-      );
-    background-attachment: fixed;
-    color: var(--color-ink);
+    background-color: var(--color-night);
+    color: var(--color-text);
     font-family: var(--font-sans);
+    /* Pas de faux italique ni de faux gras : les polices choisies n'ont pas
+       d'italique, et une oblique synthetisee fait "amateur". */
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
-  /* Un seul style de focus, visible sur fond sombre, jamais supprime. */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-scarlet);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
-    color: #fff;
+    background-color: var(--color-blood);
+    color: var(--color-bone);
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 400;
     text-wrap: balance;
-    letter-spacing: -0.02em;
   }
 
   p {
     text-wrap: pretty;
   }
 
-  /* Barre de defilement discrete, accordee a la palette. */
   @supports selector(::-webkit-scrollbar) {
     ::-webkit-scrollbar {
-      width: 10px;
+      width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--color-abyss);
+      background: var(--color-night);
     }
     ::-webkit-scrollbar-thumb {
-      background: var(--color-hairline);
-      border-radius: 99px;
+      background: var(--color-bordeaux);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: color-mix(in oklab, var(--color-accent) 45%, var(--color-hairline));
-    }
-  }
-
-  /* ACCESSIBILITE — respect de prefers-reduced-motion.
-     On neutralise ici toutes les transitions/animations CSS ; la 3D et les
-     animations JS (motion) sont desactivees separement via le store. */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+      background: var(--color-crimson);
     }
   }
 }
@@ -173,288 +148,210 @@
    COMPOSANTS
    ========================================================================== */
 @layer components {
-  /* ------------------------------------------------------------------------
-     PANNEAU LIQUID GLASS
-     ------------------------------------------------------------------------
-     Un vrai verre n'est pas qu'un fond flou. Quatre couches le composent ici,
-     empilees du fond vers l'avant :
-
-       1. .glass-panel        teinte + flou du fond + ombre portee + rim interne
-       2. .glass-panel::before  REFRACTION (filtre SVG) + reflet speculaire
-       3. .glass-panel::after   liseré d'accent au survol
-       4. le contenu
-
-     DEUX PIEGES EVITES ICI
-     ----------------------
-     a) `backdrop-filter` IMBRIQUE ne fonctionne pas comme on l'espere : un
-        element qui porte un backdrop-filter cree un "backdrop root", donc un
-        enfant qui en porte un autre ne voit plus la page derriere, seulement
-        son parent. Flou ET refraction doivent donc vivre sur LA MEME couche.
-     b) `isolation: isolate` limite lui aussi le backdrop au conteneur : ne pas
-        l'ajouter sur un panneau en verre.
-
-     La refraction est declaree en seconde valeur de `backdrop-filter`. Si un
-     navigateur ne sait pas appliquer `url()` a cette propriete, la teinte de
-     fond est deja assez dense pour que le texte reste lisible SANS flou du
-     tout : la refraction est un bonus, jamais une dependance de lisibilite.
-     ------------------------------------------------------------------------ */
-  .glass-panel {
-    position: relative;
-    border-radius: var(--radius-panel);
-    border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
-    /* Filet de securite : lisible meme si tout backdrop-filter echoue. */
-    background: color-mix(in oklab, var(--color-deep) 62%, transparent);
-    backdrop-filter: blur(14px) saturate(165%);
-    /* Progressive enhancement : ajoute la refraction quand elle est supportee. */
-    backdrop-filter: blur(14px) saturate(165%) url(#liquid-glass);
-    box-shadow:
-      /* Rim speculaire : la ligne claire sur l'arete superieure, c'est elle
-         qui fait lire une epaisseur de verre plutot qu'un aplat translucide. */
-      inset 0 1px 0 color-mix(in oklab, #fff 13%, transparent),
-      inset 0 -1px 0 color-mix(in oklab, #000 22%, transparent),
-      /* Ombre portee : decolle le panneau de la scene 3D. */ 0 22px 60px -28px
-        color-mix(in oklab, #000 85%, transparent);
-    transition:
-      border-color 0.45s ease,
-      box-shadow 0.45s ease,
-      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Etiquette : capitales espacees, en sans (plus de mono "terminal"). */
+  .label {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-dim);
   }
 
-  /* Reflet speculaire diagonal : couche purement CSS, fonctionne partout.
-     C'est elle qui donne l'epaisseur, la refraction ne fait que devier. */
-  .glass-panel::before {
+  /* Kanji decoratif ecrit verticalement, comme sur une estampe. */
+  .kanji {
+    font-family: var(--font-kanji);
+    font-weight: 800;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.3em;
+    line-height: 1;
+  }
+
+  /* Legere aberration rouge au survol (touche retro-futuriste). */
+  .chroma {
+    transition: text-shadow 0.4s var(--ease-bloom);
+  }
+  .chroma:hover {
+    text-shadow:
+      -3px 0 0 color-mix(in oklab, var(--color-scarlet) 55%, transparent),
+      3px 0 0 color-mix(in oklab, var(--color-bordeaux) 90%, transparent);
+  }
+
+  /* Masque de revelation ligne a ligne : l'enfant glisse depuis le bas. */
+  .reveal-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .reveal-mask > * {
+    display: block;
+  }
+
+  /* --- Boutons : lame (parallelogramme) et lien souligne. Aucune bulle. --- */
+  .btn-blade {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.1rem;
+    padding: 0.9rem 2.1rem;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-bone);
+    background: var(--color-blood);
+    clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+    isolation: isolate;
+    transition: transform 0.45s var(--ease-bloom);
+  }
+  .btn-blade::before {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklab, #fff 9%, transparent) 0%,
-      transparent 36%,
-      transparent 64%,
-      color-mix(in oklab, var(--color-iris) 8%, transparent) 100%
-    );
-    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.28) 45%, transparent 60%);
+    transform: translateX(-110%);
+    transition: transform 0.8s var(--ease-bloom);
+  }
+  .btn-blade:hover::before,
+  .btn-blade:focus-visible::before {
+    transform: translateX(110%);
+  }
+  .btn-blade:hover {
+    background: var(--color-scarlet);
+  }
+  .btn-blade:active {
+    transform: scale(0.97);
   }
 
-  /* Verre plus epais : nav et cartes de projet, ou aucun texte de contenu ne
-     passe derriere la surface — on peut pousser la deformation. */
-  .glass-panel--thick {
-    backdrop-filter: blur(22px) saturate(185%);
-    backdrop-filter: blur(22px) saturate(185%) url(#liquid-glass-strong);
-  }
-
-  .glass-panel::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--color-accent) 70%, transparent),
-      transparent 45%,
-      color-mix(in oklab, var(--color-iris) 55%, transparent)
-    );
-    /* Ne garde que le liseré : le centre du degrade est masque. */
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    opacity: 0;
-    transition: opacity 0.45s ease;
-    pointer-events: none;
-  }
-
-  .glass-panel:hover::after,
-  .glass-panel:focus-within::after {
-    opacity: 1;
-  }
-
-  /* Etiquette monospace (dates, categories, meta) */
-  .label-mono {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  /* Lien de navigation : soulignement neon qui se deploie du centre */
-  .nav-link {
+  .btn-line {
     position: relative;
-    padding-block: 0.25rem;
-    color: var(--color-muted);
-    transition: color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.1rem;
+    padding: 0.9rem 0.2rem;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    transition: color 0.3s;
   }
-  .nav-link::after {
+  .btn-line::after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: 0;
+    right: 0;
+    bottom: 0.55rem;
     height: 1px;
-    width: 100%;
-    background: var(--color-accent);
-    box-shadow: 0 0 8px var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: var(--color-blood);
+    transform-origin: left;
+    transform: scaleX(0.35);
+    transition: transform 0.6s var(--ease-bloom);
   }
-  .nav-link:hover,
-  .nav-link[data-active='true'] {
-    color: var(--color-ink);
+  .btn-line:hover {
+    color: var(--color-bone);
   }
-  .nav-link:hover::after,
-  .nav-link[data-active='true']::after {
+  .btn-line:hover::after,
+  .btn-line:focus-visible::after {
     transform: scaleX(1);
   }
 
-  /* Noeud de competence : pastille qui s'illumine a l'apparition/au survol */
-  .skill-node {
+  /* Liste de mots separes par un point median (remplace les "pastilles"). */
+  .dotlist {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.9rem;
+    row-gap: 0.35rem;
+  }
+  .dotlist > li {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    border-radius: 99px;
-    border: 1px solid var(--color-hairline);
-    background: color-mix(in oklab, var(--color-deep) 60%, transparent);
-    padding: 0.4rem 0.85rem;
-    font-size: 0.8125rem;
-    color: var(--color-ink);
-    transition:
-      border-color 0.3s ease,
-      box-shadow 0.3s ease,
-      color 0.3s ease;
+    gap: 0.9rem;
   }
-  .skill-node::before {
+  .dotlist > li + li::before {
+    content: '・';
+    color: var(--color-blood);
+    margin-left: -0.9rem;
+  }
+
+  /* Carte "estampe" : fond vin, filet rouge, coin ivoire en ornement. */
+  .card {
+    position: relative;
+    border: 1px solid var(--color-line);
+    background:
+      radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--color-bordeaux) 28%, transparent), transparent 60%),
+      linear-gradient(180deg, var(--color-wine), var(--color-shade));
+  }
+  .card::after {
     content: '';
-    width: 5px;
-    height: 5px;
-    border-radius: 99px;
-    background: var(--color-accent);
-    opacity: 0.5;
-    transition:
-      opacity 0.3s ease,
-      box-shadow 0.3s ease;
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 18px;
+    height: 18px;
+    border-top: 1px solid var(--color-bone);
+    border-left: 1px solid var(--color-bone);
+    opacity: 0.55;
+    pointer-events: none;
   }
-  .skill-node:hover {
-    border-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
-    box-shadow: 0 0 22px -6px color-mix(in oklab, var(--color-accent) 70%, transparent);
-  }
-  .skill-node:hover::before {
-    opacity: 1;
-    box-shadow: 0 0 10px var(--color-accent);
-  }
-}
 
-/* ==========================================================================
-   UTILITAIRES SUR MESURE
-   ========================================================================== */
-
-/* Grille technique subtile, evoque un schema reseau. */
-@utility grid-blueprint {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-ink) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 4%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-/* Masque la barre de defilement sans desactiver le defilement lui-meme.
-   Utilise par la galerie horizontale de projets, ou la barre native couperait
-   la composition. L'affordance est portee a la place par le debordement
-   visible des cartes et par le libelle "faites glisser pour parcourir". */
-@utility scrollbar-none {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Reserve a l'accessibilite : visible uniquement pour les lecteurs d'ecran. */
-@utility sr-only-focusable {
-  &:not(:focus):not(:focus-within) {
+  .sr-only-focusable:not(:focus) {
     position: absolute;
     width: 1px;
     height: 1px;
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip-path: inset(50%);
+    clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+    border: 0;
   }
 }
 
 /* ==========================================================================
-   THEME CLAIR
-   ==========================================================================
-   Declenche par `data-theme="light"` sur <html> (pose par le store, et par le
-   script inline de index.html avant le premier rendu pour eviter tout flash).
-
-   PRINCIPE : on ne duplique AUCUNE regle de mise en page. Tous les composants
-   du site peignent avec les tokens `--color-*`, donc redefinir ces sept
-   variables suffit a basculer la page entiere — y compris le voile de la nav,
-   les degrades du hero, la grille technique et les barres de defilement.
-
-   Ce bloc est volontairement HORS `@layer` : les couches natives de Tailwind
-   passent avant le CSS sans couche, ce qui garantit que ces redefinitions
-   l'emportent sur les regles de `@layer components` sans surenchere de
-   specificite.
+   TEXTURES (fixes, statiques : zero cout par frame)
    ========================================================================== */
-:root[data-theme='light'] {
-  /* Fond legerement bleute plutot que blanc pur : les panneaux blancs se
-     detachent, et une page de texte long reste confortable a lire. */
-  --color-abyss: #eef1f6;
-  --color-deep: #ffffff;
-  /* Encre quasi noire — le pendant exact de --color-ink du theme sombre. */
-  --color-ink: #0b0f14;
-  --color-muted: #4b5563; /* 6.7:1 sur le fond : lisible, pas seulement gris */
-  /* Le cyan electrique du theme sombre tombe a 1.5:1 sur fond clair. On garde
-     la meme teinte, assombrie jusqu'au contraste AA (4.8:1). */
-  --color-accent: #0e7490;
-  --color-iris: #6d28d9;
-  --color-hairline: #ccd6e4;
+@layer utilities {
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-  /* Accorde les widgets natifs (champs, barres de defilement) au theme. */
-  color-scheme: light;
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / 0.22) 0px,
+      rgb(0 0 0 / 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  /* Treillis de shoji (portes coulissantes) pour les transitions. */
+  .shoji {
+    background-color: #0b0405;
+    background-image:
+      linear-gradient(90deg, rgb(92 9 21 / 0.55) 1px, transparent 1px),
+      linear-gradient(0deg, rgb(92 9 21 / 0.55) 1px, transparent 1px);
+    background-size: 64px 88px;
+  }
 }
 
-/* Le texte de selection etait blanc sur un fond d'accent sombre ; sur l'accent
-   clair il doit repasser a l'encre. */
-:root[data-theme='light'] ::selection {
-  color: var(--color-ink);
-}
-
-/* VERRE SUR FOND CLAIR
-   Un voile blanc translucide sur une page claire ne se detache plus, et l'ombre
-   portee tres noire du theme sombre salit la composition. On densifie donc la
-   teinte et on allege l'ombre. Le flou et la refraction, eux, sont conserves :
-   ce sont eux qui font l'identite du site. */
-:root[data-theme='light'] .glass-panel {
-  background: color-mix(in oklab, var(--color-deep) 80%, transparent);
-  border-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, #fff 70%, transparent),
-    0 18px 45px -30px color-mix(in oklab, #0b1220 45%, transparent);
-}
-
-/* Le reflet speculaire blanc est invisible sur blanc : seule la pointe de
-   violet en diagonale est conservee pour garder une epaisseur de verre. */
-:root[data-theme='light'] .glass-panel::before {
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, #fff 50%, transparent) 0%,
-    transparent 38%,
-    transparent 62%,
-    color-mix(in oklab, var(--color-iris) 7%, transparent) 100%
-  );
-}
-
-/* Pastilles de competences : aplat franc, sinon elles se confondent avec la
-   page. */
-:root[data-theme='light'] .skill-node {
-  background: color-mix(in oklab, var(--color-deep) 88%, transparent);
-}
-
-/* Le halo neon sous les liens de nav n'a pas de sens sur fond clair : il y
-   lirait comme une ombre sale. Le trait d'accent suffit. */
-:root[data-theme='light'] .nav-link::after {
-  box-shadow: none;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,18 +1,16 @@
 import type { Lang } from './cv'
 
 /**
- * Libelles de l'interface (navigation, boutons, titres de sections, sequence de
- * boot). Volontairement separe de `cv.ts`, qui ne contient que le contenu factuel
+ * Libelles de l'interface (navigation, boutons, titres de sections, intro).
+ * Volontairement separe de `cv.ts`, qui ne contient que le contenu factuel
  * du CV et ne doit pas etre pollue par du vocabulaire d'UI.
  */
 export interface UiStrings {
   skipToContent: string
   nav: {
+    home: string
     langLabel: string
     switchTo: string
-    themeLabel: string
-    themeDark: string
-    themeLight: string
     menu: string
     closeMenu: string
   }
@@ -28,7 +26,6 @@ export interface UiStrings {
     projectsKicker: string
     education: string
     skills: string
-    softSkills: string
     activities: string
     languages: string
     interests: string
@@ -36,12 +33,17 @@ export interface UiStrings {
   }
   /** Libelles de la galerie de projets. */
   projects: {
-    /** Intitules des blocs deplies d'une carte detaillee. */
     skills: string
     outcome: string
     reflection: string
     /** Badge d'etat, affiche uniquement quand status === 'ongoing'. */
     ongoing: string
+  }
+  /** Libelles des faits cles sous le profil. */
+  facts: {
+    focus: string
+    status: string
+    location: string
   }
   contact: {
     intro: string
@@ -52,18 +54,47 @@ export interface UiStrings {
     copy: string
     copied: string
   }
-  boot: {
+  /** Intro "entree dans le champ de fleurs". */
+  intro: {
+    /** Legendes facon generique de film, affichees pendant la traversee. */
     lines: string[]
     skip: string
   }
-  loader: string
   footer: {
     builtWith: string
     rights: string
+    backToTop: string
+    photoCredits: string
+    /** Suffixe de chaque credit : les images sont des derives retouches. */
+    derived: string
   }
-  a11y: {
-    reducedMotionNotice: string
-    webglFallback: string
+  /** Moteur de competences (section Competences). */
+  engine: {
+    /** Phrase d'accroche au-dessus de l'arbre. */
+    lead: string
+    branches: string
+    /** Consigne sous l'arbre. */
+    hint: string
+    needs: string
+    selection: string
+    empty: string
+    clear: string
+    /** Prefixe de l'etiquette accessible du bouton qui retire une competence. */
+    remove: string
+    taskOne: string
+    taskMany: string
+    sourceOne: string
+    sourceMany: string
+    skillOne: string
+    skillMany: string
+    /** Lien du panneau vers les resultats. */
+    seeTasks: string
+    results: string
+    bestMatches: string
+    bestMatchesHint: string
+    /** "3 / 4 de vos competences". */
+    ofYourSkills: string
+    kinds: { project: string; experience: string; activity: string }
   }
 }
 
@@ -71,28 +102,25 @@ export const ui: Record<Lang, UiStrings> = {
   fr: {
     skipToContent: 'Aller au contenu principal',
     nav: {
+      home: 'Accueil',
       langLabel: 'Langue',
       switchTo: 'Passer en anglais',
-      themeLabel: 'Thème',
-      themeDark: 'Thème sombre',
-      themeLight: 'Thème clair',
       menu: 'Ouvrir le menu',
       closeMenu: 'Fermer le menu',
     },
     hero: {
-      scrollHint: 'Défiler pour explorer',
+      scrollHint: 'Défiler',
       downloadCv: 'Télécharger mon CV',
       contactMe: 'Me contacter',
     },
     headings: {
       profile: 'Profil',
-      experience: 'Expérience & projets',
+      experience: 'Expérience',
       projects: 'Projets',
       projectsKicker: 'Sélection de travaux — réseau, sécurité, systèmes',
       education: 'Formation',
       skills: 'Compétences',
-      softSkills: 'Savoir-être',
-      activities: 'Engagements & activités',
+      activities: 'Engagements',
       languages: 'Langues',
       interests: "Centres d'intérêt",
       contact: 'Contact',
@@ -103,6 +131,11 @@ export const ui: Record<Lang, UiStrings> = {
       reflection: 'Ressenti',
       ongoing: 'En cours',
     },
+    facts: {
+      focus: 'Spécialité',
+      status: 'Statut',
+      location: 'Basé à',
+    },
     contact: {
       intro: 'Une alternance, une question, un échange — je réponds rapidement.',
       emailLabel: 'E-mail',
@@ -112,51 +145,62 @@ export const ui: Record<Lang, UiStrings> = {
       copy: 'Copier',
       copied: 'Copié',
     },
-    boot: {
-      lines: [
-        '> Initializing secure connection...',
-        '> Handshake TLS 1.3 — OK',
-        '> Authenticating: Mathis Payet',
-        '> Loading profile: BUT RT — Cybersécurité',
-        '> Access granted',
-      ],
-      skip: 'Cliquez ou appuyez sur une touche pour passer',
+    intro: {
+      lines: ['Le Tampon — La Réunion', 'Réseaux & Télécommunications', 'Cybersécurité'],
+      skip: "Passer l'intro",
     },
-    loader: 'Construction du réseau',
     footer: {
       builtWith: 'Conçu et développé par Mathis Payet',
       rights: 'Tous droits réservés',
+      backToTop: 'Revenir en haut',
+      photoCredits: 'Crédits photos',
+      derived: ' — détourée et étalonnée',
     },
-    a11y: {
-      reducedMotionNotice: 'Animations réduites selon vos préférences système.',
-      webglFallback: 'Visualisation 3D indisponible sur cet appareil.',
+    engine: {
+      lead: "Choisissez les compétences dont vous avez besoin : chaque tâche que j'ai réalisée avec elles apparaît, compétence par compétence.",
+      branches: 'Branches de compétences',
+      hint: "Touchez un nœud pour l'ajouter à votre recherche, touchez-le à nouveau pour le retirer.",
+      needs: "Partir d'un besoin",
+      selection: 'Votre recherche',
+      empty: "Aucune compétence choisie pour l'instant. Touchez un nœud de l'arbre, ou partez d'un besoin.",
+      clear: 'Tout effacer',
+      remove: 'Retirer',
+      taskOne: 'tâche',
+      taskMany: 'tâches',
+      sourceOne: 'réalisation',
+      sourceMany: 'réalisations',
+      skillOne: 'compétence',
+      skillMany: 'compétences',
+      seeTasks: 'Voir les tâches',
+      results: 'Vue par compétence',
+      bestMatches: 'Les tâches qui réunissent le plus de vos critères',
+      bestMatchesHint: 'Une même tâche mobilise souvent plusieurs compétences à la fois.',
+      ofYourSkills: 'de vos compétences',
+      kinds: { project: 'Projet', experience: 'Expérience', activity: 'Engagement' },
     },
   },
   en: {
     skipToContent: 'Skip to main content',
     nav: {
+      home: 'Home',
       langLabel: 'Language',
       switchTo: 'Switch to French',
-      themeLabel: 'Theme',
-      themeDark: 'Dark theme',
-      themeLight: 'Light theme',
       menu: 'Open menu',
       closeMenu: 'Close menu',
     },
     hero: {
-      scrollHint: 'Scroll to explore',
+      scrollHint: 'Scroll',
       downloadCv: 'Download my resume',
       contactMe: 'Get in touch',
     },
     headings: {
       profile: 'Profile',
-      experience: 'Experience & projects',
+      experience: 'Experience',
       projects: 'Projects',
       projectsKicker: 'Selected work — networking, security, systems',
       education: 'Education',
       skills: 'Skills',
-      softSkills: 'Soft skills',
-      activities: 'Activities & involvement',
+      activities: 'Involvement',
       languages: 'Languages',
       interests: 'Interests',
       contact: 'Contact',
@@ -167,6 +211,11 @@ export const ui: Record<Lang, UiStrings> = {
       reflection: 'Reflection',
       ongoing: 'Ongoing',
     },
+    facts: {
+      focus: 'Focus',
+      status: 'Status',
+      location: 'Based in',
+    },
     contact: {
       intro: 'A work-study offer, a question, a conversation — I reply quickly.',
       emailLabel: 'Email',
@@ -176,24 +225,38 @@ export const ui: Record<Lang, UiStrings> = {
       copy: 'Copy',
       copied: 'Copied',
     },
-    boot: {
-      lines: [
-        '> Initializing secure connection...',
-        '> TLS 1.3 handshake — OK',
-        '> Authenticating: Mathis Payet',
-        '> Loading profile: BUT RT — Cybersecurity',
-        '> Access granted',
-      ],
-      skip: 'Click or press any key to skip',
+    intro: {
+      lines: ['Le Tampon — Reunion Island', 'Networks & Telecommunications', 'Cybersecurity'],
+      skip: 'Skip intro',
     },
-    loader: 'Building the network',
     footer: {
       builtWith: 'Designed and built by Mathis Payet',
       rights: 'All rights reserved',
+      backToTop: 'Back to top',
+      photoCredits: 'Photo credits',
+      derived: ' — cut out and colour-graded',
     },
-    a11y: {
-      reducedMotionNotice: 'Motion reduced according to your system preferences.',
-      webglFallback: '3D visualization unavailable on this device.',
+    engine: {
+      lead: 'Pick the skills you need: every task I have carried out with them appears, skill by skill.',
+      branches: 'Skill branches',
+      hint: 'Tap a node to add it to your search, tap it again to remove it.',
+      needs: 'Start from a need',
+      selection: 'Your search',
+      empty: 'No skill selected yet. Tap a node in the tree, or start from a need.',
+      clear: 'Clear all',
+      remove: 'Remove',
+      taskOne: 'task',
+      taskMany: 'tasks',
+      sourceOne: 'project',
+      sourceMany: 'projects',
+      skillOne: 'skill',
+      skillMany: 'skills',
+      seeTasks: 'See the tasks',
+      results: 'Skill by skill',
+      bestMatches: 'Tasks that tick the most boxes',
+      bestMatchesHint: 'A single task often draws on several skills at once.',
+      ofYourSkills: 'of your skills',
+      kinds: { project: 'Project', experience: 'Experience', activity: 'Commitment' },
     },
   },
 }

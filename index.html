@@ -4,28 +4,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Valeurs du theme de base (sombre) ; le store les met a jour au switch. -->
-    <meta name="theme-color" content="#05070A" />
+    <meta name="theme-color" content="#070304" />
     <meta name="color-scheme" content="dark" />
-
-    <!--
-      ANTI-FLASH DE THEME — doit rester AVANT la feuille de styles.
-      Sans ce script, un visiteur ayant choisi le theme clair verrait d'abord
-      la page peinte en sombre (le CSS est charge avant le bundle JS), puis un
-      saut vers le clair. On pose donc l'attribut des maintenant, de maniere
-      synchrone. La cle doit rester accordee a THEME_KEY (src/store/useAppStore.ts).
-    -->
-    <script>
-      try {
-        if (localStorage.getItem('mp.theme') === 'light') {
-          document.documentElement.dataset.theme = 'light'
-          document.querySelector('meta[name="theme-color"]').content = '#eef1f6'
-          document.querySelector('meta[name="color-scheme"]').content = 'light'
-        }
-      } catch (e) {
-        /* localStorage indisponible : on reste sur le theme de base. */
-      }
-    </script>
 
     <title>Mathis Payet — Réseaux & Télécommunications, Cybersécurité</title>
     <meta
@@ -65,12 +45,14 @@
     />
     <meta name="twitter:image" content="https://mathis-payet.vercel.app/og.png" />
 
-    <!-- Polices : Space Grotesk (titres), Inter (corps), JetBrains Mono (labels/terminal) -->
+    <!-- Polices : Zen Antique (titres, esprit estampe), Shippori Mincho B1 (sous-titres),
+         Zen Kaku Gothic New (texte et libelles). Toutes trois couvrent aussi les kanji
+         decoratifs : Google Fonts ne charge que les tranches unicode reellement utilisees. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     />
 
     <!-- Donnees structurees : ameliore la comprehension du profil par les moteurs. -->
@@ -111,14 +93,14 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="padding: 2rem; font-family: system-ui; color: #e6edf3">
+      <div style="padding: 2rem; font-family: system-ui; color: #ecd3d3; background: #070304">
         <h1>Mathis Payet — Réseaux &amp; Télécommunications, Cybersécurité</h1>
         <p>
           Ce site nécessite JavaScript. Vous pouvez consulter mon CV au format PDF :
-          <a href="/cv/CV_Mathis_Payet.pdf" style="color: #00e5ff">CV_Mathis_Payet.pdf</a>.
+          <a href="/cv/CV_Mathis_Payet.pdf" style="color: #ff3047">CV_Mathis_Payet.pdf</a>.
         </p>
         <p>
-          Contact : <a href="mailto:mathis.payet@rt-iut.re" style="color: #00e5ff">mathis.payet@rt-iut.re</a>
+          Contact : <a href="mailto:mathis.payet@rt-iut.re" style="color: #ff3047">mathis.payet@rt-iut.re</a>
           — 06 92 46 38 59
         </p>
       </div>
