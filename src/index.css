@@ -330,15 +330,99 @@
     outline-offset: 6px;
   }
 
-  /* Page projet : le contenu monte doucement a l'ouverture. */
-  .project-page {
-    animation: project-page-in 0.7s var(--ease-bloom) both;
+  /* --- Page projet : rouleau suspendu (kakemono) -------------------------
+     Le papier redefinit les couleurs du theme : tout ce qui est pose dessus
+     passe en encre noire sur washi creme, sans toucher aux composants. */
+  .washi {
+    --color-night: #efe7d6;
+    --color-shade: #e7dcc6;
+    --color-wine: #e3d6bd;
+    --color-line: #d0c1a5;
+    --color-bordeaux: #2a201a;
+    --color-crimson: #8c0f1c;
+    --color-blood: #b3121f;
+    --color-scarlet: #b3121f;
+    --color-bone: #120d0b;
+    --color-text: #241b17;
+    --color-dim: #5f5248;
+    --color-ink: #16100e;
+    color: var(--color-text);
   }
-  @keyframes project-page-in {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
+  /* Encadre (prise de recul) : un lavis d'encre tres dilue sur le papier. */
+  .washi .card {
+    border-color: color-mix(in oklab, var(--color-ink) 14%, transparent);
+    background: color-mix(in oklab, var(--color-ink) 4.5%, transparent);
+  }
+  .washi .card::after {
+    border-color: var(--color-blood);
+  }
+  .washi ::selection {
+    background: color-mix(in oklab, var(--color-blood) 22%, transparent);
+    color: var(--color-bone);
+  }
+
+  /* Papier : nuages de fibres (bruit large) et grain fin, bords un peu jaunis. */
+  .washi-paper {
+    background-color: var(--color-night);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0156' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.22 0.34 0 0 0 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0 0.16 0.2 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      radial-gradient(130% 90% at 50% 35%, transparent 60%, rgb(125 92 48 / 0.16));
+  }
+
+  /* Montage en soie bordeaux autour du papier. */
+  .scroll-mount {
+    background:
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 5px),
+      linear-gradient(90deg, #2a070d, #4b0f19 18%, #561320 50%, #4b0f19 82%, #2a070d);
+    box-shadow: 0 40px 90px -20px rgb(0 0 0 / 0.75);
+  }
+
+  .scroll-rod {
+    border-radius: 3px;
+    background: linear-gradient(180deg, #6a4329, #2c180e 45%, #120805 72%, #3d2516);
+    box-shadow: 0 3px 6px rgb(0 0 0 / 0.5);
+  }
+  .scroll-roller {
+    filter: drop-shadow(0 -6px 10px rgb(0 0 0 / 0.28)) drop-shadow(0 8px 10px rgb(0 0 0 / 0.5));
+  }
+  .scroll-roller-body {
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 6px) 0 var(--roll, 0px) / 100% 6px,
+      linear-gradient(180deg, #24050b 0%, #6b1523 28%, #93283a 40%, #57111e 64%, #170307 100%);
+  }
+  .scroll-roller-knob {
+    border-radius: 7px / 50%;
+    background: linear-gradient(180deg, #4a3626, #120b08 38%, #000 62%, #2e2017);
+    box-shadow:
+      inset 0 0 0 1.5px rgb(201 160 88 / 0.75),
+      inset 0 0 0 4px rgb(0 0 0 / 0.6);
+  }
+
+  /* Peint au pinceau : le bord du masque balaie l'element de gauche a droite. */
+  .ink-wipe {
+    /* --wipe : 93 % = cache, 10 % = entierement peint (voir brushMask.ts). */
+    mask-image: var(--brush-mask);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    mask-position: var(--wipe, 0%) 0;
+  }
+
+  /* Sceau vermillon, un peu use (le bruit du masque mange l'encre par endroits). */
+  .seal {
+    --press: 0;
+    color: var(--color-night);
+    background: var(--color-blood);
+    box-shadow:
+      inset 0 0 0 3px var(--color-blood),
+      inset 0 0 0 5px var(--color-night);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.09' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+    mask-size: 100% 100%;
+    opacity: 0.92;
+    /* Au contact, l'encre deborde un instant. */
+    filter: blur(calc(var(--press) * 1.2px)) saturate(calc(1 + var(--press) * 0.4));
   }
 
   .sr-only-focusable:not(:focus) {
