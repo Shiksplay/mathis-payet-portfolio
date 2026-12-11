@@ -21,7 +21,8 @@ export const SECTIONS: readonly SectionDef[] = [
   { id: 'formation', label: { fr: 'Formation', en: 'Education' }, inNav: true },
   { id: 'competences', label: { fr: 'Compétences', en: 'Skills' }, inNav: true },
   { id: 'engagements', label: { fr: 'Engagements', en: 'Activities' }, inNav: true },
-  { id: 'langues', label: { fr: 'Langues', en: 'Languages' }, inNav: false },
+  { id: 'langues', label: { fr: 'Langues & intérêts', en: 'Languages & interests' }, inNav: false },
+  { id: 'faq', label: { fr: 'FAQ', en: 'FAQ' }, inNav: true },
   { id: 'contact', label: { fr: 'Contact', en: 'Contact' }, inNav: true },
 ] as const
 

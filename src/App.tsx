@@ -8,6 +8,7 @@ import { Activities } from '@/components/sections/Activities'
 import { Contact } from '@/components/sections/Contact'
 import { Education } from '@/components/sections/Education'
 import { Experience } from '@/components/sections/Experience'
+import { Faq } from '@/components/sections/Faq'
 import { Hero } from '@/components/sections/Hero'
 import { LanguagesInterests } from '@/components/sections/LanguagesInterests'
 import { Profile } from '@/components/sections/Profile'
@@ -58,6 +59,7 @@ export default function App() {
             <Skills />
             <Activities />
             <LanguagesInterests />
+            <Faq />
             <Contact />
           </main>
         </LangCrossfade>

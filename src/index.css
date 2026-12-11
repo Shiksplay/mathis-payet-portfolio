@@ -307,6 +307,29 @@
     pointer-events: none;
   }
 
+  /* FAQ : la reponse se deplie en douceur (navigateurs qui gerent
+     ::details-content ; ailleurs elle s'ouvre d'un coup). 450 ms = OPEN_MS
+     dans Faq.tsx. */
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 450ms var(--ease-bloom),
+      opacity 450ms ease,
+      content-visibility 450ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+  .faq-item > summary:focus-visible {
+    outline-offset: 6px;
+  }
+
   .sr-only-focusable:not(:focus) {
     position: absolute;
     width: 1px;

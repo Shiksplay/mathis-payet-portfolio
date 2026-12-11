@@ -10,7 +10,7 @@ export function LanguagesInterests() {
   const { c, t } = useCv()
 
   return (
-    <SectionShell id="langues" index="07" kanji="言" title={t.headings.languages} transition="ink" className="lg:py-28">
+    <SectionShell id="langues" index="07" kanji="言" title={t.headings.languagesInterests} transition="ink" className="lg:py-28">
       <div className="grid gap-12 md:grid-cols-2">
         <div data-fade>
           <h3 className="label text-scarlet">{t.headings.languages}</h3>

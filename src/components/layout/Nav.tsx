@@ -92,7 +92,7 @@ export function Nav() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-7 xl:flex">
           {links.map((link) => {
             const active = activeSection === link.id
             return (
@@ -127,7 +127,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.menu}
-            className="flex h-10 w-9 flex-col items-end justify-center gap-[7px] lg:hidden"
+            className="flex h-10 w-9 flex-col items-end justify-center gap-[7px] xl:hidden"
           >
             <span className={cn('block h-[2px] bg-text transition-all duration-500', open ? 'w-7 translate-y-[4.5px] rotate-45' : 'w-7')} />
             <span className={cn('block h-[2px] bg-blood transition-all duration-500', open ? 'w-7 -translate-y-[4.5px] -rotate-45' : 'w-4')} />
@@ -138,7 +138,7 @@ export function Nav() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-[4rem] bottom-0 overflow-y-auto bg-night lg:hidden"
+        className="fixed inset-x-0 top-[4rem] bottom-0 overflow-y-auto bg-night xl:hidden"
         data-lenis-prevent
       >
         <Bloom kind="amaryllis" variant={0} className="pointer-events-none absolute -right-20 -bottom-16 w-80 opacity-50" />

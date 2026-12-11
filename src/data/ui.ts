@@ -29,6 +29,11 @@ export interface UiStrings {
     activities: string
     languages: string
     interests: string
+    /** Titre de la section qui reunit langues et centres d'interet. */
+    languagesInterests: string
+    faq: string
+    /** Sous-titre de la FAQ, a cote du numero. */
+    faqKicker: string
     contact: string
   }
   /** Libelles de la galerie de projets. */
@@ -123,6 +128,9 @@ export const ui: Record<Lang, UiStrings> = {
       activities: 'Engagements',
       languages: 'Langues',
       interests: "Centres d'intérêt",
+      languagesInterests: 'Langues\u00a0& intérêts',
+      faq: 'Questions',
+      faqKicker: "L'essentiel avant de me contacter",
       contact: 'Contact',
     },
     projects: {
@@ -203,6 +211,9 @@ export const ui: Record<Lang, UiStrings> = {
       activities: 'Involvement',
       languages: 'Languages',
       interests: 'Interests',
+      languagesInterests: 'Languages\u00a0& interests',
+      faq: 'Questions',
+      faqKicker: 'The essentials before you get in touch',
       contact: 'Contact',
     },
     projects: {

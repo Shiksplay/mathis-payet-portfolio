@@ -69,7 +69,7 @@ export function Contact() {
 
       <div data-tr-target className="relative mx-auto max-w-[96rem] px-5 sm:px-10">
         <p className="label flex items-center justify-center gap-4 text-scarlet">
-          <span>08</span>
+          <span>09</span>
           <span aria-hidden="true" className="h-px w-10 bg-blood" />
           <span aria-hidden="true" className="font-kanji text-base font-extrabold tracking-[0.3em] text-bone/70">
             縁
