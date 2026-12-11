@@ -43,6 +43,31 @@ export interface UiStrings {
     reflection: string
     /** Badge d'etat, affiche uniquement quand status === 'ongoing'. */
     ongoing: string
+    /** Resume sans jargon, sur la carte. */
+    inBrief: string
+    /** Lien de la carte vers la page projet. */
+    open: string
+  }
+  /** Page projet (/projets/<id>). */
+  projectPage: {
+    back: string
+    /** Etiquette accessible de la page. */
+    dialog: string
+    inBrief: string
+    stakes: string
+    did: string
+    tools: string
+    reflexive: string
+    reflexiveLead: string
+    jumpToReflexive: string
+    challenge: string
+    learned: string
+    differently: string
+    next: string
+    glossary: string
+    glossaryLead: string
+    prev: string
+    nextProject: string
   }
   /** Libelles des faits cles sous le profil. */
   facts: {
@@ -136,8 +161,29 @@ export const ui: Record<Lang, UiStrings> = {
     projects: {
       skills: 'Compétences mises en œuvre',
       outcome: 'Bilan',
-      reflection: 'Ressenti',
+      reflection: 'Ce que j’en retiens',
       ongoing: 'En cours',
+      inBrief: 'En bref',
+      open: 'Le projet en détail et ma prise de recul',
+    },
+    projectPage: {
+      back: 'Tous les projets',
+      dialog: 'Projet en détail',
+      inBrief: 'En bref',
+      stakes: 'Pourquoi ça compte',
+      did: 'Ce que j’ai fait, concrètement',
+      tools: 'Outils et techniques',
+      reflexive: 'Prise de recul',
+      reflexiveLead: 'Ce que ce projet m’a demandé, ce qu’il m’a appris, et ce que j’en fais.',
+      jumpToReflexive: 'Lire ma prise de recul',
+      challenge: 'La difficulté',
+      learned: 'Ce que j’en retiens',
+      differently: 'Ce que je ferais autrement',
+      next: 'Et maintenant',
+      glossary: 'Les mots techniques, expliqués',
+      glossaryLead: 'Pour lire ce projet sans formation technique.',
+      prev: 'Projet précédent',
+      nextProject: 'Projet suivant',
     },
     facts: {
       focus: 'Spécialité',
@@ -219,8 +265,29 @@ export const ui: Record<Lang, UiStrings> = {
     projects: {
       skills: 'Skills applied',
       outcome: 'Outcome',
-      reflection: 'Reflection',
+      reflection: 'What I take away',
       ongoing: 'Ongoing',
+      inBrief: 'In short',
+      open: 'The project in detail, and looking back',
+    },
+    projectPage: {
+      back: 'All projects',
+      dialog: 'Project in detail',
+      inBrief: 'In short',
+      stakes: 'Why it matters',
+      did: 'What I actually did',
+      tools: 'Tools and techniques',
+      reflexive: 'Looking back',
+      reflexiveLead: 'What this project asked of me, what it taught me, and what I do with it now.',
+      jumpToReflexive: 'Read my reflection',
+      challenge: 'The hard part',
+      learned: 'What I take away',
+      differently: 'What I would do differently',
+      next: 'What comes next',
+      glossary: 'Technical terms, explained',
+      glossaryLead: 'To read this project without a technical background.',
+      prev: 'Previous project',
+      nextProject: 'Next project',
     },
     facts: {
       focus: 'Focus',

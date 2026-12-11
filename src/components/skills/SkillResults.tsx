@@ -3,6 +3,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { CATEGORIES, SKILLS, TASKS, tasksFor, type SkillId, type Task } from '@/data/competences'
 import type { SourceId } from '@/data/cv'
 import { useCv } from '@/hooks/useCv'
+import { useOpenProject } from '@/hooks/useOpenProject'
 import { cn } from '@/lib/cn'
 import { useAppStore } from '@/store/useAppStore'
 import { plural, type SourceInfo } from './sources'
@@ -14,6 +15,9 @@ const SHOWN = { clipPath: 'inset(0 0% 0 0)', autoAlpha: 1, x: 0 }
 
 function TaskCard({ task, source, selected }: { task: Task; source: SourceInfo | undefined; selected: readonly SkillId[] }) {
   const { lang } = useCv()
+  const open = useOpenProject()
+  // Une realisation de type projet ouvre sa page ; les autres restent des ancres.
+  const isProject = source?.href.startsWith('/projets/')
   return (
     <div data-task className="relative flex h-full flex-1 flex-col border border-line bg-wine/55 p-5 sm:p-6">
       <span aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-[2px] bg-blood" />
@@ -23,7 +27,7 @@ function TaskCard({ task, source, selected }: { task: Task; source: SourceInfo |
       </p>
       <p className="mt-3 flex-1 text-[15px] leading-relaxed text-text">{task.text[lang]}</p>
       {source ? (
-        <a href={source.href} className="mt-3 font-serif text-[14px] leading-snug font-bold text-text/70 transition-colors hover:text-scarlet">
+        <a href={source.href} onClick={isProject ? open(source.id) : undefined} className="mt-3 font-serif text-[14px] leading-snug font-bold text-text/70 transition-colors hover:text-scarlet">
           {source.title}
         </a>
       ) : null}

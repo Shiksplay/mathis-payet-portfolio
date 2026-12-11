@@ -1,19 +1,31 @@
+import { ArrowRight } from 'lucide-react'
 import { Bloom } from '@/components/flora/Bloom'
 import type { Project } from '@/data/cv'
 import { useCv } from '@/hooks/useCv'
+import { useOpenProject } from '@/hooks/useOpenProject'
 import type { UiStrings } from '@/data/ui'
 import { cn } from '@/lib/cn'
+import { PROJECT_PAGES } from '@/data/projectPages'
+import { projectPath } from '@/store/useAppStore'
 
 const CARD_FLOWERS = ['peony', 'hibiscus', 'amaryllis'] as const
 
+/**
+ * Carte de la galerie : le resume SANS JARGON (lisible par un recruteur non
+ * technique), puis ce que j'en retiens. Le detail technique et la prise de
+ * recul complete vivent sur la page projet (/projets/<id>).
+ */
 function ProjectCard({ project, labels, i }: { project: Project; labels: UiStrings['projects']; i: number }) {
-  const detailed = Boolean(project.skills?.length || project.outcome || project.reflection)
+  const { lang } = useCv()
+  const open = useOpenProject()
+  const plain = PROJECT_PAGES[lang][project.id]?.plain ?? project.desc
+  const withQuote = Boolean(project.reflection)
 
   return (
     <article
       className={cn(
-        'card relative overflow-hidden p-6 sm:p-10 hs:shrink-0 hs:p-8',
-        detailed ? 'hs:w-[min(76vw,64rem)]' : 'hs:w-[min(52vw,40rem)]',
+        'card relative flex flex-col overflow-hidden p-6 sm:p-10 hs:shrink-0 hs:p-8',
+        withQuote ? 'hs:w-[min(76vw,64rem)]' : 'hs:w-[min(52vw,40rem)]',
       )}
     >
       <Bloom
@@ -22,7 +34,7 @@ function ProjectCard({ project, labels, i }: { project: Project; labels: UiStrin
         className="absolute -right-14 -bottom-16 w-64 opacity-30"
       />
 
-      <div className={cn('relative grid gap-10', detailed && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]')}>
+      <div className={cn('relative grid flex-1 gap-10', withQuote && 'lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]')}>
         <div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="font-display text-4xl leading-none text-blood">{project.index}</span>
@@ -34,8 +46,8 @@ function ProjectCard({ project, labels, i }: { project: Project; labels: UiStrin
           <h3 className="mt-6 font-display text-[clamp(1.6rem,2.3vw,2.3rem)] leading-[1.12] text-text">
             {project.title}
           </h3>
-          {project.context ? <p className="mt-4 text-sm leading-relaxed text-dim">{project.context}</p> : null}
-          <p className="mt-4 text-[15px] leading-relaxed text-text/90">{project.desc}</p>
+          <p className="label mt-6 text-scarlet">{labels.inBrief}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-text/90">{plain}</p>
           <ul className="dotlist label mt-6 text-text/80">
             {project.tags.map((tag) => (
               <li key={tag}>
@@ -45,36 +57,24 @@ function ProjectCard({ project, labels, i }: { project: Project; labels: UiStrin
           </ul>
         </div>
 
-        {detailed ? (
-          <div className="space-y-5 lg:border-l lg:border-line lg:pl-10">
-            {project.skills?.length ? (
-              <div>
-                <h4 className="label text-scarlet">{labels.skills}</h4>
-                <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-[13px] leading-snug text-text/90 sm:grid-cols-2">
-                  {project.skills.map((skill) => (
-                    <li key={skill} className="flex gap-2.5">
-                      <span aria-hidden="true" className="mt-[0.5em] size-1 shrink-0 rotate-45 bg-blood" />
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            {project.outcome ? (
-              <div>
-                <h4 className="label text-scarlet">{labels.outcome}</h4>
-                <p className="mt-3 text-sm leading-relaxed text-text/90">{project.outcome}</p>
-              </div>
-            ) : null}
-            {project.reflection ? (
-              <blockquote className="border-l-2 border-blood pl-4">
-                <h4 className="label text-scarlet">{labels.reflection}</h4>
-                <p className="mt-2 font-serif text-[16px] leading-snug font-bold text-text">{project.reflection}</p>
-              </blockquote>
-            ) : null}
-          </div>
+        {withQuote ? (
+          <blockquote className="self-start border-l-2 border-blood pl-5 lg:mt-14">
+            <p className="label text-scarlet">{labels.reflection}</p>
+            <p className="mt-3 font-serif text-[clamp(1.05rem,1.4vw,1.3rem)] leading-snug font-bold text-text">{project.reflection}</p>
+          </blockquote>
         ) : null}
       </div>
+
+      <a
+        href={projectPath(project.id)}
+        onClick={open(project.id)}
+        data-project-link={project.id}
+        className="btn-line relative mt-8 self-start"
+      >
+        {labels.open}
+        <ArrowRight className="size-4 text-blood" aria-hidden="true" />
+        <span className="sr-only"> : {project.title}</span>
+      </a>
     </article>
   )
 }

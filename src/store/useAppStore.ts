@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { LANGS, type Lang } from '@/data/cv'
+import { cv, LANGS, type Lang, type SourceId } from '@/data/cv'
 
 const LANG_KEY = 'mp.lang'
 /**
@@ -46,7 +46,37 @@ interface AppState {
   /** La scene 3D a fini de charger ses textures. */
   sceneReady: boolean
   setSceneReady: () => void
+
+  /** Page projet ouverte (/projets/<id>), ou null sur la page principale. */
+  projectId: SourceId | null
+  /** Ouvre une page projet et ajoute une entree a l'historique. */
+  openProject: (id: SourceId) => void
+  /** Revient a la page principale, a l'endroit ou on l'avait quittee. */
+  closeProject: () => void
+  /** Resynchronise l'etat sur l'URL (bouton Retour du navigateur). */
+  syncProjectFromUrl: () => void
 }
+
+const PROJECT_PATH = /^\/projets\/([\w-]+)\/?$/
+const PROJECT_IDS = new Set<string>(cv.fr.projects.map((p) => p.id))
+
+export function projectPath(id: SourceId): string {
+  return `/projets/${id}`
+}
+
+/** Projet designe par l'URL courante, s'il existe. */
+function projectFromUrl(): SourceId | null {
+  if (typeof window === 'undefined') return null
+  const id = PROJECT_PATH.exec(window.location.pathname)?.[1]
+  return id && PROJECT_IDS.has(id) ? (id as SourceId) : null
+}
+
+/**
+ * Vrai quand la page projet a ete ouverte DEPUIS le site (une entree a ete
+ * ajoutee a l'historique) : fermer revient alors en arriere. Arrive
+ * directement sur /projets/<id>, fermer remplace l'URL par la racine.
+ */
+let pushedFromSite = false
 
 function isLang(value: string | null): value is Lang {
   return value !== null && (LANGS as readonly string[]).includes(value)
@@ -124,6 +154,12 @@ function applyHtmlLang(lang: Lang): void {
 const initialLang = detectInitialLang()
 applyHtmlLang(initialLang)
 
+const initialProject = projectFromUrl()
+// Une adresse /projets/<inconnu> retombe sur la page principale.
+if (typeof window !== 'undefined' && !initialProject && window.location.pathname !== '/') {
+  window.history.replaceState(null, '', '/' + window.location.search + window.location.hash)
+}
+
 const initialReduced = prefersReducedMotion()
 const initialTier = detectTier(initialReduced)
 
@@ -149,7 +185,9 @@ export const useAppStore = create<AppState>()((set, get) => ({
   setTier: (tier) => set({ tier }),
 
   // Sans 3D, il n'y a pas de champ a traverser : l'intro est consideree vue.
-  introDone: initialTier === 'none' || detectIntroDone(),
+  // Arrive directement sur une page projet (lien partage) : pas d'intro, le
+  // lecteur est venu pour ce projet.
+  introDone: initialTier === 'none' || initialProject !== null || detectIntroDone(),
   introStart: null,
   startIntro: () => {
     if (get().introStart === null) set({ introStart: performance.now() })
@@ -165,4 +203,31 @@ export const useAppStore = create<AppState>()((set, get) => ({
 
   sceneReady: false,
   setSceneReady: () => set({ sceneReady: true }),
+
+  projectId: initialProject,
+  openProject: (id) => {
+    if (get().projectId === id) return
+    if (get().projectId === null) pushedFromSite = true
+    // `depth` compte les pages projet empilees depuis le site : fermer
+    // remonte d'autant, meme apres "projet suivant" plusieurs fois.
+    const depth = ((window.history.state as { depth?: number } | null)?.depth ?? 0) + 1
+    window.history.pushState({ project: id, depth: pushedFromSite ? depth : 0 }, '', projectPath(id))
+    set({ projectId: id })
+  },
+  closeProject: () => {
+    if (get().projectId === null) return
+    if (pushedFromSite) {
+      // Revient avant la premiere page projet ouverte : popstate fera le reste.
+      const depth = (window.history.state as { depth?: number } | null)?.depth
+      window.history.go(depth ? -depth : -1)
+      return
+    }
+    window.history.replaceState(null, '', '/')
+    set({ projectId: null })
+  },
+  syncProjectFromUrl: () => {
+    const id = projectFromUrl()
+    if (id === null) pushedFromSite = false
+    if (get().projectId !== id) set({ projectId: id })
+  },
 }))

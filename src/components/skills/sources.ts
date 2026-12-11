@@ -1,5 +1,6 @@
 import type { CvContent, SourceId } from '@/data/cv'
 import type { UiStrings } from '@/data/ui'
+import { projectPath } from '@/store/useAppStore'
 
 export interface SourceInfo {
   id: SourceId
@@ -7,7 +8,7 @@ export interface SourceInfo {
   kind: string
   title: string
   period?: string | undefined
-  /** Section ou lire la realisation complete. */
+  /** Page projet, ou section ou lire la realisation complete. */
   href: string
 }
 
@@ -15,7 +16,7 @@ export interface SourceInfo {
 export function buildSources(c: CvContent, t: UiStrings): Map<SourceId, SourceInfo> {
   const map = new Map<SourceId, SourceInfo>()
   for (const p of c.projects) {
-    map.set(p.id, { id: p.id, kind: `${t.engine.kinds.project} ${p.index}`, title: p.title, period: p.period, href: '#projets' })
+    map.set(p.id, { id: p.id, kind: `${t.engine.kinds.project} ${p.index}`, title: p.title, period: p.period, href: projectPath(p.id) })
   }
   for (const xp of c.experiences) {
     map.set(xp.id, { id: xp.id, kind: t.engine.kinds.experience, title: xp.title, period: xp.period, href: '#experience' })

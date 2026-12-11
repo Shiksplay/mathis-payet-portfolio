@@ -330,6 +330,17 @@
     outline-offset: 6px;
   }
 
+  /* Page projet : le contenu monte doucement a l'ouverture. */
+  .project-page {
+    animation: project-page-in 0.7s var(--ease-bloom) both;
+  }
+  @keyframes project-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
   .sr-only-focusable:not(:focus) {
     position: absolute;
     width: 1px;

@@ -8,7 +8,7 @@ import { getLenis } from '@/motion/smoothScroll'
 import { useAppStore } from '@/store/useAppStore'
 
 /** FR / EN en texte : la langue active est soulignee d'un trait rouge. */
-function LangSwitch() {
+export function LangSwitch() {
   const { lang, t } = useCv()
   const setLang = useAppStore((s) => s.setLang)
   return (
