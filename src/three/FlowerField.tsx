@@ -3,14 +3,25 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useAppStore, type Tier } from '@/store/useAppStore'
 import { ATLAS_CELLS, buildFlowerAtlas, CELL_ASPECT } from './atlas'
-import { ARCH_Z, INTRO_DURATION, introPose, REST_LOOK, REST_POS } from './introPath'
+import { Castle } from './Castle'
+import {
+  ARCH_Z,
+  CASTLE_KEEP_OUT,
+  INTRO_DURATION,
+  introPose,
+  REST_LOOK,
+  REST_POS,
+  SUN_DIR_Y,
+  SUN_Y,
+  SUN_Z,
+} from './introPath'
 
 /**
  * CHAMP DE FLEURS — scene de l'intro ET fond du hero.
  *
  *   ciel (degrade noir -> rouge) + soleil retro raye
  *   sol sombre a grille rouge (touche retro-futuriste), noye dans le brouillard
- *   enfilade de torii vers le soleil
+ *   allee de torii qui mene a un chateau, devant le soleil
  *   champ de fleurs : sprites instancies, billboards cylindriques, vent en shader
  *   petales qui volent vers la camera
  *
@@ -100,12 +111,13 @@ function Sky() {
           }
         `,
         fragmentShader: /* glsl */ `
+          #define SUN_DIR_Y ${SUN_DIR_Y.toFixed(4)}
           uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGlow;
           varying vec3 vDir;
           void main() {
             float y = vDir.y;
             vec3 col = mix(uHorizon, uTop, smoothstep(-0.02, 0.42, y));
-            float sun = pow(max(dot(vDir, normalize(vec3(0.0, 0.06, -1.0))), 0.0), 18.0);
+            float sun = pow(max(dot(vDir, normalize(vec3(0.0, SUN_DIR_Y, -1.0))), 0.0), 18.0);
             col += uGlow * sun * 0.55;
             col = mix(col, uHorizon * 0.35, smoothstep(0.0, -0.2, y));
             gl_FragColor = vec4(col, 1.0);
@@ -149,7 +161,8 @@ function Sun() {
               float k = smoothstep(0.1, -0.6, p.y);
               band = step(k * 0.55, fract(p.y * 9.0 + uTime * 0.12));
             }
-            float glow = exp(-d * 3.2) * 0.55;
+            // Le halo s'eteint avant les bords du plan : sinon on devine un carre.
+            float glow = exp(-d * 3.2) * 0.55 * smoothstep(1.0, 0.55, max(abs(p.x), abs(p.y)));
             vec3 outCol = col * disc * band + vec3(1.0, 0.1, 0.16) * glow;
             gl_FragColor = vec4(outCol, 1.0);
             #include <colorspace_fragment>
@@ -159,7 +172,7 @@ function Sun() {
     [],
   )
   return (
-    <mesh material={material} position={[0, 15, -260]} renderOrder={-1}>
+    <mesh material={material} position={[0, SUN_Y, SUN_Z]} renderOrder={-1}>
       <planeGeometry args={[150, 150]} />
     </mesh>
   )
@@ -292,6 +305,9 @@ function Flowers({ budget, onReady }: { budget: Budget; onReady: () => void }) {
       const dz = z - REST_POS.z
       const near = Math.hypot(x, dz)
       if (near < 3.2 && dz < 1.5) x = Math.sign(x || 1) * Math.max(Math.abs(x), Math.sqrt(Math.max(0, 3.2 * 3.2 - dz * dz)))
+      // Rien ne pousse dans l'emprise du chateau.
+      if (z < CASTLE_KEEP_OUT.zMax && Math.abs(x) < CASTLE_KEEP_OUT.halfX)
+        x = Math.sign(x || 1) * (CASTLE_KEEP_OUT.halfX + r() * 12)
       offsets.set([x, 0, z], i * 3)
       const scale = (0.4 + r() * 0.45) * (1 + Math.max(0, -z - 20) * 0.006)
       data.set([scale, Math.floor(r() * ATLAS_CELLS), r() * Math.PI * 2, 0], i * 4)
@@ -471,7 +487,7 @@ function CameraRig() {
     )
     tmpLook.set(
       REST_LOOK.x + pointer.x * 0.6,
-      REST_LOOK.y + pointer.y * 0.25 - scroll * 1.6 - (portrait ? 1.7 : 0),
+      REST_LOOK.y + pointer.y * 0.25 - scroll * 1.6 - (portrait ? 0.5 : 0),
       REST_LOOK.z,
     )
 
@@ -522,6 +538,7 @@ export default function FlowerField({ tier, active }: { tier: Exclude<Tier, 'non
       <Sun />
       <Ground />
       <Arches />
+      <Castle uTime={uTime} />
       <Flowers budget={budget} onReady={setSceneReady} />
       <Petals count={budget.petals} />
       <CameraRig />
